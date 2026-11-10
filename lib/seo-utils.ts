@@ -374,7 +374,7 @@ export function generateKnowledgeGraph() {
         url: "https://www.odebarras-corse.fr",
         sameAs: [
           "https://www.facebook.com/people/ò-débarras/61580426932164/",
-          "https://www.instagram.com/o_debarras/",
+          "https://www.instagram.com/odebarras/",
         ],
         "skos:related": [
           "dbpedia:Waste_management",

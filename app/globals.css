@@ -3,62 +3,91 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
-  /* Modern theme for Ò Débarras - Dark green, black, white, gold accents */
-  --background: oklch(0.98 0.005 85);
-  --foreground: oklch(0.12 0.01 155);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0.01 155);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0.01 155);
-  --primary: oklch(0.28 0.08 155);
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.15 0.01 155);
-  --secondary-foreground: oklch(0.98 0.005 85);
-  --muted: oklch(0.94 0.005 85);
-  --muted-foreground: oklch(0.45 0.01 155);
-  --accent: oklch(0.65 0.12 85);
-  --accent-foreground: oklch(0.12 0.01 155);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0.005 85);
-  --border: oklch(0.88 0.005 85);
-  --input: oklch(0.88 0.005 85);
-  --ring: oklch(0.28 0.08 155);
-  --chart-1: oklch(0.28 0.08 155);
-  --chart-2: oklch(0.65 0.12 85);
-  --chart-3: oklch(0.45 0.01 155);
-  --chart-4: oklch(0.15 0.01 155);
-  --chart-5: oklch(0.35 0.08 155);
-  --radius: 0.75rem;
-}
+/*
+  Ò Débarras — système visuel 2026
+  Idée : « partout en Corse, jusqu'au dernier village ».
+  Le panneau d'entrée d'agglomération (plaque blanche, liseré rouge) que Kevin
+  filme au début de chaque intervention devient la signature du site.
 
-.dark {
-  --background: oklch(0.12 0.01 155);
-  --foreground: oklch(0.98 0.005 85);
-  --card: oklch(0.15 0.01 155);
-  --card-foreground: oklch(0.98 0.005 85);
-  --popover: oklch(0.15 0.01 155);
-  --popover-foreground: oklch(0.98 0.005 85);
-  --primary: oklch(0.35 0.08 155);
-  --primary-foreground: oklch(0.98 0.005 85);
-  --secondary: oklch(0.2 0.01 155);
-  --secondary-foreground: oklch(0.98 0.005 85);
-  --muted: oklch(0.2 0.01 155);
-  --muted-foreground: oklch(0.6 0.01 85);
-  --accent: oklch(0.65 0.12 85);
-  --accent-foreground: oklch(0.12 0.01 155);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.98 0.005 85);
-  --border: oklch(0.25 0.01 155);
-  --input: oklch(0.25 0.01 155);
-  --ring: oklch(0.35 0.08 155);
+  Palette (contrastes WCAG calculés avec brand-math) :
+    maquis   #223325  vert du logo, surfaces sombres     (blanc dessus 13.4:1)
+    granit   #EDEFEA  fond clair, blanc minéral légèrement vert
+    plaque   #FFFFFF  plaques de panneau, cartes
+    encre    #1A221C  texte courant                       (sur granit 14.1:1)
+    lichen   #A9B8A0  texte secondaire sur maquis         (6.4:1)
+    signal   #C8232C  liseré des panneaux, urgence         (sur blanc 5.6:1)
+  Échelle typographique : quarte (1.333), base 17 px, ligne de base 4 px.
+*/
+
+:root {
+  --maquis-50: #f4f8f5;
+  --maquis-100: #e9eeea;
+  --maquis-200: #d5ddd6;
+  --maquis-300: #bbc6bd;
+  --maquis-400: #9daa9f;
+  --maquis-500: #808f82;
+  --maquis-600: #647567;
+  --maquis-700: #4d5f50;
+  --maquis-800: #37493a;
+  --maquis-900: #223325;
+  --maquis-950: #122315;
+
+  --granit: #edefea;
+  --plaque: #ffffff;
+  --encre: #1a221c;
+  --lichen: #a9b8a0;
+  --signal: #c8232c;
+
+  --background: var(--granit);
+  --foreground: var(--encre);
+  --card: var(--plaque);
+  --card-foreground: var(--encre);
+  --popover: var(--plaque);
+  --popover-foreground: var(--encre);
+  --primary: var(--maquis-900);
+  --primary-foreground: var(--plaque);
+  --secondary: var(--maquis-100);
+  --secondary-foreground: var(--maquis-900);
+  --muted: var(--maquis-100);
+  --muted-foreground: var(--maquis-700);
+  --accent: var(--maquis-200);
+  --accent-foreground: var(--maquis-900);
+  --destructive: var(--signal);
+  --destructive-foreground: var(--plaque);
+  --border: var(--maquis-200);
+  --input: var(--maquis-300);
+  --ring: var(--maquis-800);
+  --chart-1: var(--maquis-900);
+  --chart-2: var(--signal);
+  --chart-3: var(--maquis-600);
+  --chart-4: var(--maquis-400);
+  --chart-5: var(--maquis-300);
+  --radius: 0.375rem;
+  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
 }
 
 @theme inline {
-  --font-sans: "Montserrat", "Montserrat Fallback", system-ui, -apple-system,
-    sans-serif;
-  --font-serif: "Montserrat", "Montserrat Fallback", system-ui, -apple-system,
-    sans-serif;
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-display-face), "Arial Narrow", sans-serif;
+  --font-serif: var(--font-body), system-ui, sans-serif;
+
+  --color-maquis-50: var(--maquis-50);
+  --color-maquis-100: var(--maquis-100);
+  --color-maquis-200: var(--maquis-200);
+  --color-maquis-300: var(--maquis-300);
+  --color-maquis-400: var(--maquis-400);
+  --color-maquis-500: var(--maquis-500);
+  --color-maquis-600: var(--maquis-600);
+  --color-maquis-700: var(--maquis-700);
+  --color-maquis-800: var(--maquis-800);
+  --color-maquis-900: var(--maquis-900);
+  --color-maquis-950: var(--maquis-950);
+  --color-granit: var(--granit);
+  --color-plaque: var(--plaque);
+  --color-encre: var(--encre);
+  --color-lichen: var(--lichen);
+  --color-signal: var(--signal);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -83,104 +112,133 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+
+  /* Échelle quarte, base 17 px */
+  --text-step--1: 0.8125rem;
+  --text-step-0: 1.0625rem;
+  --text-step-1: 1.40625rem;
+  --text-step-2: 1.875rem;
+  --text-step-3: 2.53125rem;
+  --text-step-4: 3.34375rem;
+  --text-step-5: 4.46875rem;
+  --text-step-6: 5.96875rem;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
-
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-step-0);
+    line-height: 1.65;
+    font-feature-settings: "kern", "liga";
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--maquis-900);
+    color: var(--plaque);
+  }
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  /* Performance optimizations for animations */
-  @media (prefers-reduced-motion: no-preference) {
-    * {
-      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-  }
-
-  /* Disable animations for users who prefer reduced motion */
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
     }
   }
 }
 
-@layer utilities {
-  /* GPU acceleration for smooth animations */
-  .gpu-accelerated {
-    transform: translateZ(0);
-    will-change: transform;
-    backface-visibility: hidden;
-    perspective: 1000px;
+@layer components {
+  /* Gabarit de page : 12 colonnes, marges fluides */
+  .wrap {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
 
-  .smooth-animation {
-    will-change: transform, opacity;
-    transform: translateZ(0);
+  /* Plaque de panneau d'entrée de village (EB10) */
+  .plaque {
+    background: var(--plaque);
+    color: var(--encre);
+    border: 0.16em solid var(--signal);
+    border-radius: 0.42em;
+    box-shadow:
+      0 0 0 0.12em var(--plaque),
+      0 0.06em 0 0.12em rgb(0 0 0 / 0.08);
+    font-family: var(--font-display);
+    text-align: center;
+  }
+  .plaque-nom {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1;
+  }
+  .plaque-sous {
+    font-weight: 500;
+    line-height: 1.1;
   }
 
-  .smooth-scroll {
-    -webkit-overflow-scrolling: touch;
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 }
 
-/* Custom animations - Optimized */
-@keyframes float {
-  0%,
-  100% {
+@keyframes marquee {
+  from {
     transform: translate3d(0, 0, 0);
   }
-  50% {
-    transform: translate3d(0, -20px, 0);
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
+/* Compat : utilitaires utilisés par d'anciennes pages */
+@layer utilities {
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
   }
-  100% {
-    background-position: 1000px 0;
+  .smooth-animation {
+    transform: translateZ(0);
   }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite;
-  background: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(255, 255, 255, 0.3) 50%,
-    transparent 100%
-  );
-  background-size: 1000px 100%;
-  will-change: background-position;
+  .text-balance {
+    text-wrap: balance;
+  }
 }

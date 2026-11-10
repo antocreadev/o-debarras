@@ -79,7 +79,7 @@ export function generateOrganizationSchema() {
     ],
     sameAs: [
       "https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/",
-      "https://www.instagram.com/o_debarras/",
+      "https://www.instagram.com/odebarras/",
     ],
     description: "Expert en débarras en Corse depuis 2020. Intervention rapide et discrète pour particuliers et professionnels. Service de débarras de maisons, appartements, caves, greniers, locaux professionnels et cas de syndrome de Diogène.",
     potentialAction: {
@@ -260,7 +260,7 @@ export function generateCityPageSchema(
         },
         sameAs: [
           "https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/",
-          "https://www.instagram.com/o_debarras/",
+          "https://www.instagram.com/odebarras/",
         ],
       },
       {

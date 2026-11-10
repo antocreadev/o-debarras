@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { AnimatedSection } from "@/components/animated-section";
+import { Instagram } from "lucide-react";
+import { CTASection } from "@/components/cta-section";
+import { ChantiersGrid } from "@/components/chantiers-grid";
+import { PageHero, Section, ButtonLink } from "@/components/page/blocks";
+import { site } from "@/lib/site";
 import { BeforeAfterSlider } from "@/components/before-after-slider";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import {
@@ -37,7 +41,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ò Débarras - Réalisations de débarras en Corse",
@@ -49,7 +53,7 @@ export const metadata: Metadata = {
     title: "Réalisations de Débarras en Corse | Ò Débarras",
     description:
       "Découvrez en images nos interventions de débarras réussies en Corse.",
-    images: ["/logo-2.png"],
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "/realisations",
@@ -124,7 +128,7 @@ const realisations = [
   },
   {
     id: 10,
-    title: "Local Associatif",
+    title: "Local associatif",
     before: "/asso-avant.jpg",
     after: "/asso-apres.jpg",
     description: "Débarras et réorganisation d'un local associatif",
@@ -148,52 +152,65 @@ export default function RealisationsPage() {
     <>
       <StructuredDataComponent data={[breadcrumbSchema, imageGallerySchema]} />
       <Navigation />
-      <main className="min-h-screen">
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-20 bg-linear-to-br from-primary/5 via-background to-accent/5">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <div>
-                <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
-                  Portfolio
-                </div>
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-black text-foreground mb-6">
-                  Nos <span className="text-primary">Réalisations</span>
-                </h1>
-                <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-                  Découvrez nos transformations avant/après et la qualité de
-                  notre travail
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "Chantiers", href: "/realisations" },
+          ]}
+          title="Nos chantiers, village par village"
+          lead={
+            <>
+              Chaque intervention commence par le panneau du village. Voici les dernières, du
+              Cap Corse au Sud, avec les chiffres tels qu&apos;on les a publiés sur{" "}
+              <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
+                Instagram
+              </a>
+              .
+            </>
+          }
+          image={{
+            src: "/chantiers/camion-charge.webp",
+            alt: "Le camion d'Ò Débarras chargé à l'issue d'un débarras",
+          }}
+        />
 
-        {/* Gallery Section */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="grid gap-16 max-w-7xl mx-auto">
-              {realisations.map((realisation, index) => (
-                <AnimatedSection key={realisation.id} delay={index * 0.1}>
-                  <div className="space-y-4">
-                    <div className="text-center mb-8">
-                      <h3 className="text-3xl md:text-4xl font-black text-foreground mb-2">
-                        {realisation.title}
-                      </h3>
-                      <p className="text-lg text-muted-foreground">
-                        {realisation.description}
-                      </p>
-                    </div>
-                    <BeforeAfterSlider
-                      beforeImage={realisation.before}
-                      afterImage={realisation.after}
-                    />
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
+        <Section title="Le carnet de route">
+          <ChantiersGrid />
+          <div className="mt-14">
+            <ButtonLink href={site.instagram} variant="outline">
+              <Instagram className="h-[1.1rem] w-[1.1rem]" aria-hidden />
+              Toutes les vidéos sur {site.instagramHandle}
+            </ButtonLink>
           </div>
-        </section>
+        </Section>
+
+        <Section
+          tone="plaque"
+          title="Avant, après"
+          lead="Faites glisser la poignée pour comparer. Caves, greniers, logements, locaux professionnels."
+        >
+          <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {realisations.map((r) => (
+              <li key={r.id}>
+                <figure>
+                  <BeforeAfterSlider
+                    beforeImage={r.before}
+                    afterImage={r.after}
+                    alt={r.description.toLowerCase()}
+                    className="aspect-[4/5]"
+                  />
+                  <figcaption className="mt-4">
+                    <span className="block font-display text-[1.5rem] font-bold leading-tight">{r.title}</span>
+                    <span className="mt-1 block text-[0.98rem] text-maquis-700">{r.description}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <CTASection title="Votre chantier, le prochain du carnet ?" />
       </main>
       <Footer />
     </>

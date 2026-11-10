@@ -1,15 +1,36 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { ArrowRight, MapPin, Phone } from "lucide-react";
 import { corsicaRegions } from "@/lib/corsica-data";
+import { chantiers } from "@/lib/chantiers";
+import { services } from "@/lib/site";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { ServicesSection } from "@/components/services-section";
 import { CTASection } from "@/components/cta-section";
+import { ChantierCard } from "@/components/home/carnet";
+import { PageHero, Section, Tiles, ButtonLink } from "@/components/page/blocks";
+
+/** Compare deux noms de commune sans tenir compte des accents ni de la ponctuation */
+const norm = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+
+/**
+ * Chantiers réels de la zone : ceux classés dans ce secteur d'abord, puis ceux
+ * dont le village (ou la commune indiquée) fait partie des communes de la zone.
+ */
+function chantiersIn(region: (typeof corsicaRegions)[number]) {
+  const names = new Set(region.cities.map((c) => norm(c.name)));
+  const memeSecteur = chantiers.filter((c) => norm(c.secteur) === norm(region.name));
+  const parCommune = chantiers.filter((c) => {
+    if (memeSecteur.includes(c)) return false;
+    const commune = c.commune.match(/^Commune de (.+)$/)?.[1];
+    return names.has(norm(c.village)) || (commune ? names.has(norm(commune)) : false);
+  });
+  return [...memeSecteur, ...parCommune];
+}
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -32,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `Débarras ${region.name} (${region.corseName}) | O'Débarras`,
+    title: `Débarras ${region.name} (${region.corseName}) | Ò Débarras`,
     description: `Service de débarras professionnel en ${region.name}. ${region.description}. Intervention rapide dans toutes les communes.`,
   };
 }
@@ -45,92 +66,91 @@ export default async function RegionPage({ params }: Props) {
     notFound();
   }
 
+  const locaux = chantiersIn(region);
+  const vitrine = locaux[0];
+
   return (
-    <main className="min-h-screen">
+    <>
       <Navigation />
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "Zones d'intervention", href: "/zones" },
+            { name: region.name, href: `/zones/${region.slug}` },
+          ]}
+          title={`Débarras en ${region.name}`}
+          lead={
+            <>
+              <p className="italic text-lichen">{region.corseName}</p>
+              <p className="mt-4">
+                {region.description}. Nous intervenons dans toute la Corse, de Bastia à Bonifacio,
+                pour tous vos besoins de débarras.
+              </p>
+            </>
+          }
+          {...(vitrine
+            ? {
+                image: {
+                  src: vitrine.image,
+                  alt: `Intervention à ${vitrine.village} : ${vitrine.titre}`,
+                },
+                sign: { nom: vitrine.village, sous: vitrine.corse, commune: vitrine.commune },
+              }
+            : {
+                sign: { nom: region.name, commune: region.corseName },
+              })}
+        />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-linear-to-b from-primary/5 to-background">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl mx-auto text-center">
-            <Link
-              href="/zones"
-              className="inline-flex items-center text-sm text-muted-foreground hover:text-primary mb-8 transition-colors mr-2"
-            >
-              <ArrowRight className="w-4 h-4 mr-2 rotate-180" />
-              Retour aux zones
-            </Link>
-            <div className="inline-block bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold mb-6">
-              <MapPin className="w-4 h-4 inline-block mr-2" />
-              {region.name}
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground mb-4 text-balance">
-              Débarras en {region.name}
-            </h1>
-            <p className="text-2xl text-primary font-semibold mb-6 italic">
-              {region.corseName}
-            </p>
-            <p className="text-xl text-muted-foreground text-pretty mb-4">
-              {region.description}
-            </p>
-            <p className="text-lg text-muted-foreground text-pretty mb-8">
-              Nous intervenons dans toute la Corse, de Bastia à Bonifacio, pour
-              tous vos besoins de débarras.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" asChild>
-                <a href="tel:+33784717301">
-                  <Phone className="w-5 h-5 mr-2" />
-                  Appelez-nous
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <Link href="/contact">
-                  Devis gratuit
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+        <Section
+          title={`Nos services en ${region.name}`}
+          lead="Particuliers comme professionnels : on trie, on évacue et on vous rend des lieux vides et propres."
+        >
+          <Tiles
+            cols={3}
+            items={services.map((s) => ({ title: s.name, text: s.description, href: s.href }))}
+          />
+        </Section>
 
-      <ServicesSection />
-
-      {/* Villes Section */}
-      <section className="py-16 lg:py-24 bg-muted/30">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-8 text-center">
-              Villes desservies en {region.name}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {region.cities.map((city) => (
-                <Link
-                  key={city.slug}
-                  href={`/zones/villes/${city.slug}`}
-                  className="group p-6 bg-background rounded-lg hover:shadow-lg transition-all duration-300 border-2 border-transparent hover:border-primary/50"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <MapPin className="w-5 h-5 text-primary" />
-                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
-                    {city.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground italic">
-                    {city.corseName}
-                  </p>
-                </Link>
+        {locaux.length > 0 ? (
+          <Section
+            tone="plaque"
+            title="Nos dernières interventions dans le secteur"
+            lead="Chaque intervention commence par le panneau du village, avec les chiffres réels publiés sur notre Instagram."
+          >
+            <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+              {locaux.map((c) => (
+                <li key={c.slug}>
+                  <ChantierCard c={c} sizes="(min-width: 1024px) 26rem, (min-width: 640px) 45vw, 90vw" />
+                </li>
               ))}
+            </ul>
+            <div className="mt-14">
+              <ButtonLink href="/realisations" variant="outline">
+                Voir tous nos chantiers
+              </ButtonLink>
             </div>
-          </div>
-        </div>
-      </section>
+          </Section>
+        ) : null}
 
-      <CTASection />
+        <Section
+          tone={locaux.length > 0 ? "granit" : "plaque"}
+          title={`Villes desservies en ${region.name}`}
+          lead="Villages isolés, routes de montagne, ruelles de citadelle : on prépare la logistique pour que l'éloignement ne soit pas votre problème."
+        >
+          <Tiles
+            cols={4}
+            items={region.cities.map((city) => ({
+              title: city.name,
+              text: city.corseName !== city.name ? <span className="italic">{city.corseName}</span> : undefined,
+              href: `/zones/villes/${city.slug}`,
+            }))}
+          />
+        </Section>
 
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

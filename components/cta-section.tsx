@@ -1,42 +1,48 @@
-import { Button } from "@/components/ui/button";
-import { Phone, Mail } from "lucide-react";
+import Link from "next/link";
+import { Mail } from "lucide-react";
+import { site } from "@/lib/site";
 
-export function CTASection() {
+export function CTASection({
+  title = "Un débarras à prévoir ?",
+  text = "Décrivez-nous les lieux, envoyez quelques photos si vous pouvez : on vous répond avec un devis gratuit et sans engagement.",
+}: {
+  title?: string;
+  text?: string;
+}) {
   return (
-    <section className="py-24 lg:py-32">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="max-w-4xl mx-auto bg-primary rounded-2xl p-12 md:p-16 text-center">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-primary-foreground mb-6 text-balance">
-            Besoin d'un débarras ?
+    <section className="bg-maquis-900 py-24 text-plaque lg:py-32">
+      <div className="wrap grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <h2 className="font-display text-[clamp(2.6rem,5.6vw,4.5rem)] font-bold leading-[0.95]">
+            {title}
           </h2>
-          <p className="text-xl text-primary-foreground/90 mb-8 max-w-2xl mx-auto text-pretty">
-            Contactez-nous dès maintenant pour un devis gratuit et sans
-            engagement. Intervention rapide dans toute la Corse.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button
-              size="lg"
-              variant="secondary"
-              className="text-lg px-8 py-6"
-              asChild
+          <p className="mt-5 max-w-[32rem] text-[1.125rem] text-plaque/75">{text}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/contact"
+              className="inline-flex h-14 items-center justify-center rounded-md bg-plaque px-7 font-semibold text-maquis-900 transition-colors hover:bg-maquis-100"
             >
-              <a href="tel:+33784717301">
-                <Phone className="w-5 h-5 mr-2" />
-                Appelez-nous
-              </a>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg px-8 py-6 bg-transparent text-primary-foreground border-primary-foreground hover:bg-primary-foreground hover:text-primary"
-              asChild
+              Demander un devis gratuit
+            </Link>
+            <a
+              href={`mailto:${site.email}`}
+              className="inline-flex h-14 items-center justify-center gap-2 rounded-md border border-plaque/30 px-7 font-semibold transition-colors hover:border-plaque"
             >
-              <a href="mailto:odebarras2b@gmail.com">
-                <Mail className="w-5 h-5 mr-2" />
-                Envoyez un email
-              </a>
-            </Button>
+              <Mail className="h-[1.1rem] w-[1.1rem]" aria-hidden />
+              {site.email}
+            </a>
           </div>
+        </div>
+
+        <div className="lg:col-span-6 lg:justify-self-end">
+          <p className="mb-3 text-lichen">Ou directement par téléphone</p>
+          <a
+            href={site.phoneHref}
+            className="plaque inline-flex flex-col whitespace-nowrap px-[0.6em] py-[0.3em] text-[clamp(2rem,4.6vw,3.6rem)] transition-transform hover:-translate-y-1"
+          >
+            <span className="plaque-nom tabular-nums tracking-[0.03em]">{site.phoneDisplay}</span>
+            <span className="plaque-sous mt-1 text-[0.24em] italic">Partout en Corse</span>
+          </a>
         </div>
       </div>
     </section>

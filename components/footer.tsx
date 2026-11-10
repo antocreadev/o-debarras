@@ -1,260 +1,126 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Phone, Mail, MapPin, Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, Mail, Phone } from "lucide-react";
 import { corsicaRegions, allCities } from "@/lib/corsica-data";
+import { sectors, services, site } from "@/lib/site";
+import { Logo } from "@/components/navigation";
+import { VillageSign } from "@/components/village-sign";
+
+const entreprise = [
+  { name: "Nos chantiers", href: "/realisations" },
+  { name: "Nos valeurs", href: "/valeurs" },
+  { name: "Zones d'intervention", href: "/zones" },
+  { name: "Contact et devis", href: "/contact" },
+];
+
+function Col({ title, items }: { title: string; items: readonly { name: string; href: string }[] }) {
+  return (
+    <div>
+      <h2 className="font-sans text-sm font-semibold text-lichen">{title}</h2>
+      <ul className="mt-4 space-y-2.5">
+        {items.map((i) => (
+          <li key={i.href}>
+            <Link href={i.href} className="text-plaque/85 transition-colors hover:text-plaque hover:underline">
+              {i.name}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background py-16">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Image
-                src="/logo.svg"
-                alt="logo Ò Débarras - debarras en Corse- o debarras"
-                width={80}
-                height={80}
-                className="h-20 w-20 object-contain"
-                style={{ filter: "invert(1) brightness(2)" }}
-              />
-              <h3 className="text-2xl font-bold  relative right-6">
-                Ò DÉBARRAS
-              </h3>
-            </div>
-            <p className="text-background/80 text-sm leading-relaxed ">
-              Votre partenaire de confiance pour tous vos besoins de débarras en
-              Corse depuis 2020.
+    <footer className="bg-maquis-950 text-plaque">
+      <div className="wrap pb-10 pt-20">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <Logo />
+            <p className="mt-5 max-w-[22rem] text-plaque/70">
+              Entreprise de débarras installée en Corse depuis 2020. Particuliers et
+              professionnels, partout sur l'île.
             </p>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-background/80">
+            <ul className="mt-7 space-y-3">
               <li>
-                <Link
-                  href="/services"
-                  className="hover:text-background transition-colors"
-                >
-                  Tous nos Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#particuliers"
-                  className="hover:text-background transition-colors"
-                >
-                  Débarras Particuliers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#diogene"
-                  className="hover:text-background transition-colors"
-                >
-                  Syndrome de Diogène
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#professionnels"
-                  className="hover:text-background transition-colors"
-                >
-                  Débarras Professionnels
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Entreprise</h4>
-            <ul className="space-y-2 text-sm text-background/80">
-              <li>
-                <Link
-                  href="/realisations"
-                  className="hover:text-background transition-colors"
-                >
-                  Nos Réalisations
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/valeurs"
-                  className="hover:text-background transition-colors"
-                >
-                  Nos Valeurs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#process"
-                  className="hover:text-background transition-colors"
-                >
-                  Notre Processus
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#testimonials"
-                  className="hover:text-background transition-colors"
-                >
-                  Avis Clients
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="hover:text-background transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Contact</h4>
-            <ul className="space-y-3 text-sm text-background/80">
-              <li className="flex items-start gap-2">
-                <Phone className="w-4 h-4 mt-0.5 shrink-0" />
-                <a
-                  href="tel:+33784717301"
-                  className="hover:text-background transition-colors"
-                >
-                  +33 7 84 71 73 01
+                <a href={site.phoneHref} className="flex items-center gap-3 font-semibold hover:underline">
+                  <Phone className="h-4 w-4 text-lichen" aria-hidden />
+                  {site.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <Mail className="w-4 h-4 mt-0.5 shrink-0" />
-                <a
-                  href="mailto:odebarras2b@gmail.com"
-                  className="hover:text-background transition-colors"
-                >
-                  odebarras2b@gmail.com
+              <li>
+                <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:underline">
+                  <Mail className="h-4 w-4 text-lichen" aria-hidden />
+                  {site.email}
                 </a>
               </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0" />
-                <span>Toute la Corse</span>
-              </li>
             </ul>
-            <div className="flex items-center gap-4 mt-6">
+            <div className="mt-7 flex gap-3">
               <a
-                href="https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/"
+                href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-background transition-colors"
-                aria-label="Facebook"
+                aria-label="Instagram d'Ò Débarras"
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-plaque/20 transition-colors hover:border-plaque"
               >
-                <Facebook className="w-5 h-5" />
+                <Instagram className="h-5 w-5" />
               </a>
               <a
-                href="https://www.instagram.com/odebarras/"
+                href={site.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-background transition-colors"
-                aria-label="Instagram"
+                aria-label="Facebook d'Ò Débarras"
+                className="flex h-11 w-11 items-center justify-center rounded-md border border-plaque/20 transition-colors hover:border-plaque"
               >
-                <Instagram className="w-5 h-5" />
+                <Facebook className="h-5 w-5" />
               </a>
             </div>
           </div>
-        </div>
 
-        <div className="border-t border-background/20 pt-8 pb-8">
-          <h4 className="font-bold mb-4 text-center">
-            Nos Secteurs d'Intervention
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 text-sm text-background/80">
-            <Link
-              href="/secteurs/collectivites-administrations"
-              className="hover:text-background transition-colors text-center"
-            >
-              Collectivités
-            </Link>
-            <Link
-              href="/secteurs/sinistres-assurances"
-              className="hover:text-background transition-colors text-center"
-            >
-              Assurances
-            </Link>
-            <Link
-              href="/secteurs/successions-notaires"
-              className="hover:text-background transition-colors text-center"
-            >
-              Notaires
-            </Link>
-            <Link
-              href="/secteurs/agences-immobilieres"
-              className="hover:text-background transition-colors text-center"
-            >
-              Agences Immo
-            </Link>
-            <Link
-              href="/secteurs/mandataires-judiciaires"
-              className="hover:text-background transition-colors text-center"
-            >
-              Mandataires
-            </Link>
-            <Link
-              href="/secteurs/administrateurs-immeubles"
-              className="hover:text-background transition-colors text-center"
-            >
-              Syndics
-            </Link>
+          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
+            <Col title="Services" items={[{ name: "Tous nos services", href: "/services" }, ...services]} />
+            <Col title="Pour qui" items={sectors} />
+            <Col title="Ò Débarras" items={entreprise} />
           </div>
         </div>
 
-        <div className="border-t border-background/20 pt-8 pb-8">
-          <h4 className="font-bold mb-6 text-center">
-            Nos Zones d'Intervention en Corse
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 text-sm text-background/80 max-w-4xl mx-auto mb-8">
-            {corsicaRegions.map((region) => (
-              <Link
-                key={region.slug}
-                href={`/zones/${region.slug}`}
-                className="hover:text-background transition-colors text-center p-2 rounded hover:bg-background/10"
-              >
-                <div className="font-medium">{region.name}</div>
-                <div className="text-xs text-background/60 italic">
-                  {region.corseName}
-                </div>
-              </Link>
-            ))}
+        {/* Index des zones : utile aux moteurs de recherche, discret à l'œil */}
+        <details className="group mt-16 border-t border-plaque/10 pt-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-lichen">
+            Toutes nos zones et communes d'intervention
+            <span className="text-xl leading-none transition-transform group-open:rotate-45" aria-hidden>
+              +
+            </span>
+          </summary>
+          <div className="mt-8 grid gap-10 lg:grid-cols-12">
+            <ul className="space-y-2 lg:col-span-3">
+              {corsicaRegions.map((r) => (
+                <li key={r.slug}>
+                  <Link href={`/zones/${r.slug}`} className="text-plaque/85 hover:underline">
+                    {r.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="columns-2 gap-6 text-sm sm:columns-3 lg:col-span-9 lg:columns-5">
+              {allCities.map((c, i) => (
+                <li key={`${c.slug}-${i}`} className="break-inside-avoid py-0.5">
+                  <Link href={`/zones/villes/${c.slug}`} className="text-plaque/60 hover:text-plaque">
+                    {c.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
+        </details>
 
-          <h4 className="font-bold mb-4 text-center mt-8">
-            Nos Villes d'Intervention
-          </h4>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 text-xs text-background/70 max-w-6xl mx-auto">
-            {allCities.map((city) => (
-              <Link
-                key={city.slug}
-                href={`/zones/villes/${city.slug}`}
-                className="hover:text-background transition-colors text-center p-1.5 rounded hover:bg-background/5"
-              >
-                {city.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <div className="border-t border-background/20 pt-8 text-center text-sm text-background/60">
-          <p>© {new Date().getFullYear()} Ò Débarras. Tous droits réservés.</p>
-          <div className="flex justify-center gap-4 mt-4">
-            <Link
-              href="/mentions-legales"
-              className="hover:text-background transition-colors"
-            >
-              Mentions Légales
+        <div className="mt-14 flex flex-col items-start justify-between gap-8 border-t border-plaque/10 pt-8 sm:flex-row sm:items-center">
+          <VillageSign nom="Ò Débarras" commune="À bientôt sur la route" sortie size="md" />
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-plaque/60">
+            <span>© {new Date().getFullYear()} Ò Débarras</span>
+            <Link href="/mentions-legales" className="hover:text-plaque">
+              Mentions légales
             </Link>
-            <span>•</span>
-            <Link
-              href="/cgu"
-              className="hover:text-background transition-colors"
-            >
+            <Link href="/cgu" className="hover:text-plaque">
               CGU
             </Link>
           </div>

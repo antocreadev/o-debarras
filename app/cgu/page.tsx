@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { PageHero, Section, Prose } from "@/components/page/blocks";
 
 export const metadata: Metadata = {
   title: "Conditions Générales d'Utilisation | Ò Débarras",
@@ -19,25 +20,29 @@ export const metadata: Metadata = {
 
 export default function CGUPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Navigation />
-      <main className="flex-1 py-24 bg-background">
-        <div className="container mx-auto px-4 lg:px-8 max-w-4xl">
-          <h1 className="text-4xl md:text-5xl font-bold mb-8">
-            Conditions Générales d'Utilisation
-          </h1>
-
-          <div className="prose prose-lg max-w-none space-y-8">
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "CGU", href: "/cgu" },
+          ]}
+          title="Conditions générales d'utilisation"
+          actions={false}
+        />
+        <Section className="pt-6 lg:pt-8">
+          <Prose>
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 1. Présentation du site
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Le site <strong>www.odebarras-corse.fr</strong> (ci-après "le
                 Site") est édité par la société <strong>Ò Débarras</strong>,
                 spécialisée dans les services de débarras en Corse.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 L'accès et l'utilisation du Site sont soumis aux présentes
                 Conditions Générales d'Utilisation (CGU). En naviguant sur ce
                 site, vous acceptez sans réserve les présentes CGU.
@@ -45,14 +50,14 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">2. Accès au site</h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <h2>2. Accès au site</h2>
+              <p>
                 Le Site est accessible gratuitement à tout utilisateur disposant
                 d'un accès à Internet. Tous les frais supportés par
                 l'utilisateur pour accéder au service (matériel informatique,
                 logiciels, connexion Internet, etc.) sont à sa charge.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Ò Débarras met en œuvre tous les moyens raisonnables à sa
                 disposition pour assurer un accès de qualité au Site, mais n'est
                 tenu à aucune obligation d'y parvenir. Ò Débarras ne peut être
@@ -63,10 +68,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 3. Propriété intellectuelle
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 La structure générale du Site, ainsi que les textes, graphiques,
                 images, sons et vidéos le composant, sont la propriété exclusive
                 de Ò Débarras ou de ses partenaires. Toute représentation et/ou
@@ -77,7 +82,7 @@ export default function CGUPage() {
                 une contrefaçon au sens des articles L. 335-2 et suivants du
                 Code de la propriété intellectuelle.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Les marques et logos figurant sur le Site sont des marques
                 déposées de Ò Débarras ou de tiers ayant autorisé Ò Débarras à
                 les utiliser. Toute reproduction totale ou partielle de ces
@@ -87,15 +92,15 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 4. Données personnelles
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Les informations recueillies via les formulaires présents sur le
                 Site font l'objet d'un traitement informatique destiné à Ò
                 Debarras pour la gestion des demandes de contact et de devis.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Conformément à la loi "Informatique et Libertés" du 6 janvier
                 1978 modifiée et au Règlement Général sur la Protection des
                 Données (RGPD), vous disposez d'un droit d'accès, de
@@ -107,10 +112,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 5. Cookies et traceurs
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Le Site peut être amené à vous demander l'acceptation de cookies
                 à des fins statistiques et d'amélioration de l'expérience
                 utilisateur. Un cookie ne permet pas de vous identifier
@@ -119,7 +124,7 @@ export default function CGUPage() {
                 avez consultées, la date et l'heure de la consultation, etc.)
                 que nous pourrons lire lors de vos visites ultérieures.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Vous pouvez refuser l'enregistrement de cookies en configurant
                 votre navigateur selon les modalités détaillées sur le site de
                 la CNIL :{" "}
@@ -127,7 +132,6 @@ export default function CGUPage() {
                   href="https://www.cnil.fr"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary hover:underline"
                 >
                   www.cnil.fr
                 </a>
@@ -135,10 +139,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 6. Responsabilité
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Les informations diffusées sur le Site sont présentées à titre
                 indicatif et général sans valeur contractuelle. Malgré les mises
                 à jour régulières, Ò Débarras ne peut être tenu responsable de
@@ -147,7 +151,7 @@ export default function CGUPage() {
                 tenu responsable de l'utilisation et de l'interprétation de
                 l'information contenue dans ce site.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Ò Débarras ne pourra être tenu responsable de dommages matériels
                 liés à l'utilisation du Site. De plus, l'utilisateur du Site
                 s'engage à accéder au Site en utilisant un matériel récent, ne
@@ -157,10 +161,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 7. Liens hypertextes
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Le Site peut contenir des liens hypertextes vers d'autres sites
                 présents sur le réseau Internet. Les liens vers ces autres
                 ressources vous font quitter le Site. Il est possible de créer
@@ -171,7 +175,7 @@ export default function CGUPage() {
                 le Site. Il convient toutefois d'afficher ce Site dans une
                 nouvelle fenêtre du navigateur.
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Cependant, Ò Débarras se réserve le droit de demander la
                 suppression d'un lien s'il estime que le site source ne respecte
                 pas les règles ainsi définies.
@@ -179,10 +183,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 8. Droit applicable et juridiction compétente
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Les présentes CGU sont régies par le droit français. En cas de
                 litige et à défaut d'accord amiable, le litige sera porté devant
                 les tribunaux français conformément aux règles de compétence en
@@ -191,10 +195,10 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">
+              <h2>
                 9. Modification des CGU
               </h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <p>
                 Ò Débarras se réserve le droit de modifier les présentes CGU à
                 tout moment. L'utilisateur s'engage donc à les consulter
                 régulièrement. Ces CGU ont été mises à jour le 24 novembre 2025.
@@ -202,17 +206,16 @@ export default function CGUPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold mb-4 mt-8">10. Contact</h2>
-              <p className="text-muted-foreground leading-relaxed">
+              <h2>10. Contact</h2>
+              <p>
                 Pour toute question concernant les présentes CGU, vous pouvez
                 nous contacter :
               </p>
-              <ul className="list-disc list-inside text-muted-foreground leading-relaxed ml-4">
+              <ul>
                 <li>
                   Par email :{" "}
                   <a
                     href="mailto:odebarras2b@gmail.com"
-                    className="text-primary hover:underline"
                   >
                     odebarras2b@gmail.com
                   </a>
@@ -221,17 +224,16 @@ export default function CGUPage() {
                   Par téléphone :{" "}
                   <a
                     href="tel:+33784717301"
-                    className="text-primary hover:underline"
                   >
                     +33 7 84 71 73 01
                   </a>
                 </li>
               </ul>
             </section>
-          </div>
-        </div>
+          </Prose>
+        </Section>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

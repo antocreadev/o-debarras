@@ -1,25 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { CTASection } from "@/components/cta-section";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-  Clock,
-  Zap,
-  Lock,
-  Heart,
-  Recycle,
-  Shield,
-  Award,
-  Users,
-} from "lucide-react";
+import { PageHero, Section, Rows } from "@/components/page/blocks";
 
 export const metadata: Metadata = {
   title: "Nos Valeurs | Ò Débarras Corse | Ponctualité, Respect, Écologie",
@@ -48,7 +32,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ò Débarras - Nos valeurs",
@@ -60,202 +44,211 @@ export const metadata: Metadata = {
     title: "Nos Valeurs | Ò Débarras Corse",
     description:
       "Les valeurs qui guident nos interventions : respect, ponctualité, écologie.",
-    images: ["/logo-2.png"],
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "/valeurs",
   },
 };
 
-export default function ValeursPage() {
-  const coreValues = [
-    {
-      icon: Clock,
-      title: "Ponctualité",
-      description:
-        "Le respect de vos horaires est notre priorité. Nous nous engageons à intervenir aux créneaux convenus et à respecter les délais annoncés. Votre temps est précieux, nous en sommes conscients.",
-      commitment: "Intervention dans les 48h suivant votre demande",
-    },
-    {
-      icon: Zap,
-      title: "Rapidité",
-      description:
-        "Nos équipes sont formées pour travailler efficacement sans compromettre la qualité. Nous optimisons chaque intervention pour vous libérer rapidement de vos encombrants tout en assurant un travail soigné.",
-      commitment: "Débarras complet en une seule intervention dans 95% des cas",
-    },
-    {
-      icon: Lock,
-      title: "Discrétion",
-      description:
-        "Nous comprenons que certaines situations sont délicates. Notre équipe fait preuve d'une discrétion absolue, que ce soit pour des débarras après décès, des situations de syndrome de Diogène ou simplement par respect de votre vie privée.",
-      commitment: "Confidentialité totale garantie par contrat",
-    },
-    {
-      icon: Heart,
-      title: "Respect",
-      description:
-        "Le respect est au cœur de notre métier : respect des personnes, des biens, des lieux et de l'environnement. Nous traitons chaque intervention avec empathie et professionnalisme, quelle que soit la situation.",
-      commitment:
-        "Approche humaine et bienveillante dans toutes nos interventions",
-    },
-  ];
+const coreValues = [
+  {
+    title: "Ponctualité",
+    description:
+      "Le respect de vos horaires est notre priorité. Nous nous engageons à intervenir aux créneaux convenus et à respecter les délais annoncés. Votre temps est précieux, nous en sommes conscients.",
+    commitment: "Intervention dans les 48h suivant votre demande",
+  },
+  {
+    title: "Rapidité",
+    description:
+      "Nos équipes sont formées pour travailler efficacement sans compromettre la qualité. Nous optimisons chaque intervention pour vous libérer rapidement de vos encombrants tout en assurant un travail soigné.",
+    commitment: "Débarras complet en une seule intervention dans 95% des cas",
+  },
+  {
+    title: "Discrétion",
+    description:
+      "Nous comprenons que certaines situations sont délicates. Notre équipe fait preuve d'une discrétion absolue, que ce soit pour des débarras après décès, des situations de syndrome de Diogène ou simplement par respect de votre vie privée.",
+    commitment: "Confidentialité totale garantie par contrat",
+  },
+  {
+    title: "Respect",
+    description:
+      "Le respect est au cœur de notre métier : respect des personnes, des biens, des lieux et de l'environnement. Nous traitons chaque intervention avec empathie et professionnalisme, quelle que soit la situation.",
+    commitment: "Approche humaine et bienveillante dans toutes nos interventions",
+  },
+];
 
-  const commitments = [
-    {
-      icon: Recycle,
-      title: "Tri et Recyclage des Déchets",
-      description:
-        "Nous nous engageons à trier systématiquement tous les objets et matériaux collectés. Notre objectif : maximiser le recyclage et la valorisation, minimiser l'enfouissement.",
-      details: [
-        "Partenariats avec des centres de tri certifiés",
-        "Don aux associations locales (Emmaüs, Secours Populaire)",
-        "Recyclage des métaux, plastiques, bois et textiles",
-        "Traitement spécialisé des déchets dangereux (amiante, produits chimiques)",
-      ],
-    },
-    {
-      icon: Shield,
-      title: "Discrétion et Respect de la Confidentialité",
-      description:
-        "Votre vie privée est sacrée. Nous garantissons une confidentialité absolue sur toutes nos interventions, avec des protocoles stricts pour la gestion des documents et informations sensibles.",
-      details: [
-        "Destruction sécurisée des documents confidentiels",
-        "Respect des normes RGPD pour les données personnelles",
-        "Équipes formées au secret professionnel",
-        "Certificats de destruction sur demande",
-      ],
-    },
-    {
-      icon: Award,
-      title: "Professionnalisme et Qualité",
-      description:
-        "Nous investissons continuellement dans la formation de nos équipes et l'amélioration de nos processus pour vous offrir un service irréprochable.",
-      details: [
-        "Équipes formées et expérimentées",
-        "Matériel professionnel adapté",
-        "Assurance responsabilité civile professionnelle",
-        "Suivi qualité après chaque intervention",
-      ],
-    },
-    {
-      icon: Users,
-      title: "Accompagnement Personnalisé",
-      description:
-        "Chaque situation est unique. Nous prenons le temps d'écouter vos besoins spécifiques et d'adapter notre intervention en conséquence.",
-      details: [
-        "Écoute attentive de vos besoins",
-        "Conseils personnalisés",
-        "Flexibilité dans l'organisation",
-        "Disponibilité et réactivité",
-      ],
-    },
-  ];
+/** Même formulation que le bloc « Rien ne part sans être trié » de l'accueil */
+const routes = [
+  {
+    title: "Ce qui peut resservir",
+    text: "Meubles, vaisselle, électroménager, vêtements en bon état : on les donne à des associations pour qu'ils servent à nouveau.",
+  },
+  {
+    title: "Ce qui se recycle",
+    text: "Chaque matière part dans sa filière. La laine de verre, par exemple, va dans une recyclerie spécialisée.",
+  },
+  {
+    title: "Le reste",
+    text: "Évacué vers des déchetteries et des centres agréés. Rien n'est déposé n'importe où.",
+  },
+];
 
+const tri = {
+  title: "Tri et recyclage des déchets",
+  description:
+    "Nous nous engageons à trier systématiquement tous les objets et matériaux collectés. Notre objectif : maximiser le recyclage et la valorisation, minimiser l'enfouissement.",
+  details: [
+    "Partenariats avec des centres de tri certifiés",
+    "Don aux associations locales (Emmaüs, Secours Populaire)",
+    "Recyclage des métaux, plastiques, bois et textiles",
+    "Traitement spécialisé des déchets dangereux (amiante, produits chimiques)",
+  ],
+};
+
+const commitments = [
+  {
+    title: "Discrétion et respect de la confidentialité",
+    description:
+      "Votre vie privée est sacrée. Nous garantissons une confidentialité absolue sur toutes nos interventions, avec des protocoles stricts pour la gestion des documents et informations sensibles.",
+    details: [
+      "Destruction sécurisée des documents confidentiels",
+      "Respect des normes RGPD pour les données personnelles",
+      "Équipes formées au secret professionnel",
+      "Certificats de destruction sur demande",
+    ],
+  },
+  {
+    title: "Professionnalisme et qualité",
+    description:
+      "Nous investissons continuellement dans la formation de nos équipes et l'amélioration de nos processus pour vous offrir un service irréprochable.",
+    details: [
+      "Équipes formées et expérimentées",
+      "Matériel professionnel adapté",
+      "Assurance responsabilité civile professionnelle",
+      "Suivi qualité après chaque intervention",
+    ],
+  },
+  {
+    title: "Accompagnement personnalisé",
+    description:
+      "Chaque situation est unique. Nous prenons le temps d'écouter vos besoins spécifiques et d'adapter notre intervention en conséquence.",
+    details: [
+      "Écoute attentive de vos besoins",
+      "Conseils personnalisés",
+      "Flexibilité dans l'organisation",
+      "Disponibilité et réactivité",
+    ],
+  },
+];
+
+function Details({ items }: { items: string[] }) {
   return (
-    <main className="min-h-screen">
+    <ul className="mt-4 list-disc space-y-1.5 pl-5 marker:text-maquis-400">
+      {items.map((d) => (
+        <li key={d}>{d}</li>
+      ))}
+    </ul>
+  );
+}
+
+export default function ValeursPage() {
+  return (
+    <>
       <Navigation />
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "Nos valeurs", href: "/valeurs" },
+          ]}
+          title="Les valeurs qui nous guident"
+          lead="Chez Ò Débarras, nos valeurs ne sont pas de simples mots. Elles sont le fondement de notre engagement quotidien envers nos clients et notre île, la Corse."
+          image={{
+            src: "/chantiers/associations.webp",
+            alt: "Mobilier trié et mis de côté pour une association",
+          }}
+        />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-muted/20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <Badge className="mb-4">Nos Valeurs</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mb-6 text-balance">
-              Les Valeurs qui Nous Guident
-            </h1>
-            <p className="text-lg text-muted-foreground text-pretty">
-              Chez Ò Débarras, nos valeurs ne sont pas de simples mots. Elles
-              sont le fondement de notre engagement quotidien envers nos clients
-              et notre île, la Corse.
-            </p>
+        <Section
+          layout="split"
+          title="Ce qui guide chaque intervention"
+          lead="Quatre principes, et pour chacun un engagement concret."
+        >
+          <Rows
+            items={coreValues.map((v) => ({
+              title: v.title,
+              text: (
+                <>
+                  <p>{v.description}</p>
+                  <p className="mt-3 font-semibold text-encre">Notre engagement : {v.commitment}</p>
+                </>
+              ),
+            }))}
+          />
+        </Section>
+
+        <Section tone="plaque" title="Rien ne part sans être trié">
+          <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="max-w-[38rem] text-[1.125rem] text-maquis-700">
+                Nous ne sommes pas une association, nous sommes une entreprise. Mais on a choisi de
+                mettre le réemploi et le recyclage au cœur du métier. Ce que vous nous confiez
+                continue son histoire ailleurs.
+              </p>
+              <div className="mt-10">
+                <Rows items={routes} />
+              </div>
+              <h3 className="mt-14 font-display text-[1.9rem] font-bold leading-tight">{tri.title}</h3>
+              <div className="mt-3 max-w-[38rem] text-maquis-700">
+                <p>{tri.description}</p>
+                <Details items={tri.details} />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 content-start gap-4 lg:col-span-4 lg:col-start-9">
+              <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-md">
+                <Image
+                  src="/chantiers/tri-garage.webp"
+                  alt="Tri en cours dans un garage : meubles mis de côté, encombrants emballés"
+                  fill
+                  sizes="(min-width: 1024px) 28vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="relative col-span-2 aspect-[4/3] overflow-hidden rounded-md">
+                <Image
+                  src="/chantiers/fourgon-plein.webp"
+                  alt="Fourgon rempli de cartons triés"
+                  fill
+                  sizes="(min-width: 1024px) 28vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* Core Values */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            {coreValues.map((value, index) => (
-              <Card key={index} className="overflow-hidden">
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <value.icon className="w-8 h-8 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <CardTitle className="text-2xl mb-2">
-                        {value.title}
-                      </CardTitle>
-                      <CardDescription className="text-base">
-                        {value.description}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="p-4 rounded-lg bg-primary/5 border border-primary/20">
-                    <p className="text-sm font-medium">
-                      <span className="text-primary">Notre engagement :</span>{" "}
-                      {value.commitment}
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+        <Section
+          layout="split"
+          title="Nos engagements forts"
+          lead="Au-delà de nos valeurs fondamentales, nous prenons des engagements concrets qui font la différence dans la qualité de nos services."
+        >
+          <Rows
+            items={commitments.map((c) => ({
+              title: c.title,
+              text: (
+                <>
+                  <p>{c.description}</p>
+                  <Details items={c.details} />
+                </>
+              ),
+            }))}
+          />
+        </Section>
 
-      {/* Strong Commitments */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
-              Nos Engagements Forts
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Au-delà de nos valeurs fondamentales, nous prenons des engagements
-              concrets qui font la différence dans la qualité de nos services.
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {commitments.map((commitment, index) => (
-              <Card key={index}>
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <commitment.icon className="w-8 h-8 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <CardTitle className="text-2xl mb-2">
-                        {commitment.title}
-                      </CardTitle>
-                      <CardDescription className="text-base">
-                        {commitment.description}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    {commitment.details.map((detail, idx) => (
-                      <div key={idx} className="flex items-start gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
-                        <span className="text-sm">{detail}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTASection />
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

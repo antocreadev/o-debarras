@@ -1,35 +1,31 @@
-import { ModernHero } from "@/components/modern-hero";
-import { StatsSection } from "@/components/stats-section";
-import { ProcessSection } from "@/components/process-section";
-import { ServicesSection } from "@/components/services-section";
-import { TestimonialsSection } from "@/components/testimonials-section";
-import { InstagramSection } from "@/components/instagram-section";
-import { FacebookSection } from "@/components/facebook-section";
-import { TargetAudienceSection } from "@/components/target-audience-section";
-import { CTASection } from "@/components/cta-section";
-import { Footer } from "@/components/footer";
 import { Navigation } from "@/components/navigation";
+import { Footer } from "@/components/footer";
 import { StructuredData } from "@/components/structured-data";
-import { CorsicaCoverageSection } from "@/components/corsica-coverage-section";
-import { RealisationsPreviewSection } from "@/components/realisations-preview-section";
+import { CTASection } from "@/components/cta-section";
+import { Hero } from "@/components/home/hero";
+import { ServicesHome } from "@/components/home/services";
+import { CarnetDeRoute } from "@/components/home/carnet";
+import { ProcessHome } from "@/components/home/process";
+import { SecondeVie } from "@/components/home/seconde-vie";
+import { AvisHome } from "@/components/home/avis";
+import { ZonesHome } from "@/components/home/zones";
 
 export default function Home() {
   return (
-    <main className="min-h-screen">
+    <>
       <StructuredData />
       <Navigation />
-      <ModernHero />
-      {/* <StatsSection /> */}
-      <ProcessSection />
-      <ServicesSection />
-      <RealisationsPreviewSection />
-      <TargetAudienceSection />
-      <TestimonialsSection />
-      <CorsicaCoverageSection />
-      <FacebookSection />
-      <InstagramSection />
-      <CTASection />
+      <main id="contenu">
+        <Hero />
+        <ServicesHome />
+        <CarnetDeRoute />
+        <ProcessHome />
+        <SecondeVie />
+        <AvisHome />
+        <ZonesHome />
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

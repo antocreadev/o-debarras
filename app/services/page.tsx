@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { DetailedServicesSection } from "@/components/detailed-services-section";
 import { CTASection } from "@/components/cta-section";
+import { PageHero, Section, Rows, Tiles } from "@/components/page/blocks";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import {
   generateBreadcrumbSchema,
@@ -10,26 +11,101 @@ import {
   generateAggregateOfferSchema,
   generateSpeakableSchema,
 } from "@/lib/seo-utils";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-  Home,
-  Building2,
-  Users,
-  Recycle,
-  Sofa,
-  Car,
-  Laptop,
-  BookOpen,
-  ShirtIcon,
-  TreePine,
-} from "lucide-react";
+
+const mainServices = [
+  {
+    title: "Débarras pour les particuliers",
+    href: "/services/particuliers",
+    link: "Le débarras pour les particuliers",
+    description:
+      "Appartements, maisons, caves, greniers, garages : nous prenons en charge tout le débarras, du tri au transport, avec un recyclage responsable.",
+    features: [
+      "Intervention rapide sous 48h",
+      "Devis gratuit et sans engagement",
+      "Tri et recyclage systématique",
+      "Nettoyage après débarras",
+      "Respect de votre intimité",
+    ],
+  },
+  {
+    title: "Syndrome de Diogène et syllogomanie",
+    href: "/services/diogene",
+    link: "L'intervention Diogène",
+    description:
+      "Nous prenons en charge les situations complexes liées au syndrome de Diogène et à la syllogomanie, avec respect et discrétion, pour accompagner les personnes concernées et leurs proches.",
+    features: [
+      "Équipe formée et sensibilisée",
+      "Discrétion absolue garantie",
+      "Accompagnement psychologique possible",
+      "Intervention progressive et respectueuse",
+      "Coordination avec les services sociaux",
+    ],
+  },
+  {
+    title: "Débarras pour les professionnels",
+    href: "/services/professionnels",
+    link: "Le débarras pour les professionnels",
+    description:
+      "Entreprises, commerces, bureaux et locaux professionnels : déménagement, fermeture, rénovation ou réorganisation, nous nous adaptons à vos contraintes.",
+    features: [
+      "Intervention hors horaires d'ouverture",
+      "Gestion des archives et destruction sécurisée",
+      "Débarras de matériel informatique",
+      "Certificats de destruction",
+      "Respect des normes RGPD",
+    ],
+  },
+];
+
+const itemsWeHandle = [
+  {
+    name: "Mobilier et bibelots",
+    description: "Tous types de meubles et d'objets décoratifs.",
+  },
+  {
+    name: "Électroménager et informatique",
+    description: "Appareils électriques et électroniques.",
+  },
+  {
+    name: "Livres et archives",
+    description: "Documentation, livres, archives professionnelles.",
+  },
+  {
+    name: "Linge et textiles",
+    description: "Vêtements, rideaux, tissus d'ameublement.",
+  },
+  {
+    name: "Gravats et déchets verts",
+    description: "Matériaux de construction, végétaux.",
+  },
+  {
+    name: "Documents confidentiels",
+    description: "Destruction sécurisée, avec certificat de destruction.",
+  },
+];
+
+const howToSteps = [
+  {
+    name: "Contactez-nous",
+    text: "Appelez-nous au 07 84 71 73 01 ou remplissez notre formulaire de contact en ligne. Décrivez brièvement votre situation.",
+  },
+  {
+    name: "Visite d'évaluation",
+    text: "Nous organisons une visite gratuite pour évaluer le volume à débarrasser et les spécificités de l'intervention.",
+  },
+  {
+    name: "Recevez votre devis",
+    text: "Nous vous remettons un devis détaillé et transparent, sans frais cachés. Le devis est gratuit et sans engagement.",
+  },
+  {
+    name: "Planification de l'intervention",
+    text: "Une fois le devis accepté, nous fixons ensemble une date d'intervention qui vous convient.",
+  },
+  {
+    name: "Débarras et nettoyage",
+    text: "Notre équipe effectue le débarras complet, trie les objets pour le recyclage et nettoie les lieux après l'intervention.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Services de Débarras Corse | Particuliers & Professionnels",
@@ -59,7 +135,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ò Débarras - Services de débarras en Corse",
@@ -71,7 +147,7 @@ export const metadata: Metadata = {
     title: "Services de Débarras Corse | Ò Débarras",
     description:
       "Tous nos services de débarras en Corse : particuliers, professionnels, syndrome de Diogène.",
-    images: ["/logo-2.png"],
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "/services",
@@ -79,43 +155,21 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  // Breadcrumbs
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Accueil", url: "/" },
     { name: "Services", url: "/services" },
   ]);
 
-  // HowTo Schema - Comment demander un débarras
+  // HowTo : comment demander un débarras (étapes réutilisées dans la page)
   const howToSchema = generateHowToSchema({
     name: "Comment demander un débarras avec Ò Débarras",
     description:
       "Guide complet pour demander un service de débarras professionnel en Corse",
     totalTime: "PT30M",
-    steps: [
-      {
-        name: "Contactez-nous",
-        text: "Appelez-nous au 07 84 71 73 01 ou remplissez notre formulaire de contact en ligne. Décrivez brièvement votre situation.",
-      },
-      {
-        name: "Visite d'évaluation",
-        text: "Nous organisons une visite gratuite pour évaluer le volume à débarrasser et les spécificités de l'intervention.",
-      },
-      {
-        name: "Recevez votre devis",
-        text: "Nous vous remettons un devis détaillé et transparent, sans frais cachés. Le devis est gratuit et sans engagement.",
-      },
-      {
-        name: "Planification de l'intervention",
-        text: "Une fois le devis accepté, nous fixons ensemble une date d'intervention qui vous convient.",
-      },
-      {
-        name: "Débarras et nettoyage",
-        text: "Notre équipe effectue le débarras complet, trie les objets pour le recyclage et nettoie les lieux après l'intervention.",
-      },
-    ],
+    steps: howToSteps,
   });
 
-  // AggregateOffer Schema - Tarifs indicatifs
+  // AggregateOffer : tarifs indicatifs
   const offerSchema = generateAggregateOfferSchema({
     name: "Services de débarras professionnel en Corse",
     lowPrice: 150,
@@ -124,233 +178,120 @@ export default function ServicesPage() {
     availability: "https://schema.org/InStock",
   });
 
-  // Speakable Schema - Pour Google Assistant
+  // Speakable : cible le titre et le chapeau du hero
   const speakableSchema = generateSpeakableSchema([
     ".main-title",
     ".main-description",
   ]);
 
-  const mainServices = [
-    {
-      icon: Home,
-      title: "Débarras pour les Particuliers",
-      description:
-        "Nous intervenons chez les particuliers pour tous types de débarras : appartements, maisons, caves, greniers, garages. Notre équipe prend en charge l'intégralité du processus, du tri au transport, en passant par le recyclage responsable.",
-      features: [
-        "Intervention rapide sous 48h",
-        "Devis gratuit et sans engagement",
-        "Tri et recyclage systématique",
-        "Nettoyage après débarras",
-        "Respect de votre intimité",
-      ],
-    },
-    {
-      icon: Users,
-      title: "Syndrome de Diogène & Syllogomanie",
-      description:
-        "Nous sommes spécialisés dans la prise en charge des situations complexes liées au syndrome de Diogène et à la syllogomanie. Notre approche est empreinte de respect, de discrétion et de professionnalisme pour accompagner les personnes concernées et leurs proches.",
-      features: [
-        "Équipe formée et sensibilisée",
-        "Discrétion absolue garantie",
-        "Accompagnement psychologique possible",
-        "Intervention progressive et respectueuse",
-        "Coordination avec les services sociaux",
-      ],
-    },
-    {
-      icon: Building2,
-      title: "Débarras pour les Professionnels",
-      description:
-        "Nous accompagnons les entreprises, commerces, bureaux et locaux professionnels dans leurs projets de débarras. Que ce soit pour un déménagement, une fermeture, une rénovation ou une simple réorganisation, nous adaptons nos services à vos contraintes professionnelles.",
-      features: [
-        "Intervention hors horaires d'ouverture",
-        "Gestion des archives et destruction sécurisée",
-        "Débarras de matériel informatique",
-        "Certificats de destruction",
-        "Respect des normes RGPD",
-      ],
-    },
-  ];
-
-  const itemsWeHandle = [
-    {
-      icon: Sofa,
-      name: "Mobiliers et bibelots",
-      description: "Tous types de meubles et objets décoratifs",
-    },
-
-    {
-      icon: Laptop,
-      name: "Électroménager & Informatique",
-      description: "Appareils électriques et électroniques",
-    },
-    {
-      icon: BookOpen,
-      name: "Livres & Archives",
-      description: "Documentation, livres, archives professionnelles",
-    },
-    {
-      icon: ShirtIcon,
-      name: "Linge & Textiles",
-      description: "Vêtements, rideaux, tissus d'ameublement",
-    },
-    {
-      icon: TreePine,
-      name: "Gravats & Déchets verts",
-      description: "Matériaux de construction, végétaux",
-    },
-  ];
-
   return (
-    <main className="min-h-screen">
+    <>
       <StructuredDataComponent
         data={[breadcrumbSchema, howToSchema, offerSchema, speakableSchema]}
       />
       <Navigation />
-
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-muted/20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <Badge className="mb-4">Nos Services</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mb-6 text-balance">
-              Des Solutions Complètes de Débarras en Corse
-            </h1>
-            <p className="text-lg text-muted-foreground text-pretty">
-              Ò Débarras vous accompagne dans tous vos projets de débarras avec
-              professionnalisme, efficacité et discrétion. De la simple
-              évacuation de meubles aux situations les plus complexes, nous
-              avons la solution adaptée à vos besoins.
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "Services", href: "/services" },
+          ]}
+          title={<span className="main-title">Des solutions complètes de débarras en Corse</span>}
+          lead={
+            <p className="main-description">
+              De la simple évacuation de meubles aux situations les plus complexes, Ò Débarras
+              s'occupe de votre débarras avec efficacité et discrétion.
             </p>
-          </div>
-        </div>
-      </section>
+          }
+          image={{
+            src: "/chantiers/camion-charge.webp",
+            alt: "Camion chargé de meubles emballés et d'encombrants, hayon baissé",
+          }}
+        />
 
-      {/* Main Services */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="space-y-12">
-            {mainServices.map((service, index) => (
-              <Card key={index} className="overflow-hidden">
-                <CardHeader>
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-lg bg-primary/10">
-                      <service.icon className="w-8 h-8 text-primary" />
-                    </div>
-                    <div className="flex-1">
-                      <CardTitle className="text-2xl mb-2">
-                        {service.title}
-                      </CardTitle>
-                      <CardDescription className="text-base">
-                        {service.description}
-                      </CardDescription>
-                    </div>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {service.features.map((feature, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-2 text-sm"
-                      >
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        <span>{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
+        <Section
+          title="Nos trois services"
+          lead="Particuliers, situations de Diogène ou professionnels : choisissez votre cas pour voir le détail."
+        >
+          <ul className="border-t border-maquis-200">
+            {mainServices.map((s) => (
+              <li
+                key={s.href}
+                className="grid gap-6 border-b border-maquis-200 py-10 lg:grid-cols-12 lg:gap-8"
+              >
+                <div className="lg:col-span-6">
+                  <h3 className="font-display text-[clamp(1.9rem,3.4vw,2.6rem)] font-bold leading-[1]">
+                    <Link href={s.href} className="hover:underline hover:decoration-signal hover:underline-offset-4">
+                      {s.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-4 max-w-[36rem] text-[1.05rem] leading-[1.65] text-maquis-700">
+                    {s.description}
+                  </p>
+                  <Link
+                    href={s.href}
+                    className="mt-6 inline-block font-semibold text-maquis-900 underline decoration-maquis-300 underline-offset-4 hover:decoration-signal"
+                  >
+                    {s.link}
+                  </Link>
+                </div>
+                <ul className="divide-y divide-maquis-200 border-y border-maquis-200 lg:col-span-5 lg:col-start-8 lg:self-start">
+                  {s.features.map((f) => (
+                    <li key={f} className="py-3 text-[1rem] text-encre">
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </Section>
 
-      {/* What We Handle */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
-              Que Débarrassons-Nous ?
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Notre mission est de débarrasser tous types de logements et locaux
-              en Corse, en prenant en charge une variété d'objets avec
-              professionnalisme et discrétion.
-            </p>
-          </div>
+        <Section
+          tone="plaque"
+          title="Que débarrassons-nous ?"
+          lead="Tous types de logements et de locaux en Corse, avec une grande variété d'objets, du mobilier encombrant aux biens personnels."
+        >
+          <Tiles
+            items={itemsWeHandle.map((i) => ({ title: i.name, text: i.description }))}
+          />
+        </Section>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {itemsWeHandle.map((item, index) => (
-              <Card key={index}>
-                <CardHeader>
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-lg bg-primary/10">
-                      <item.icon className="w-6 h-6 text-primary" />
-                    </div>
-                    <CardTitle className="text-lg">{item.name}</CardTitle>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    {item.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+        <Section
+          layout="split"
+          title="Notre engagement environnemental"
+          lead="Chaque intervention est l'occasion de trier, recycler et valoriser un maximum d'objets et de matériaux."
+        >
+          <Rows
+            items={[
+              {
+                title: "Tri systématique",
+                text: "Nous séparons les objets réutilisables, les recyclables et les déchets ultimes pour que chacun soit traité au bon endroit.",
+              },
+              {
+                title: "Partenariats locaux",
+                text: "Nous travaillons avec des associations et des recycleries corses pour donner une seconde vie aux objets.",
+              },
+              {
+                title: "Traçabilité",
+                text: "Nous vous fournissons des certificats de traitement et de recyclage, en toute transparence.",
+              },
+            ]}
+          />
+        </Section>
 
-      {/* Recycling Commitment */}
-      <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
-          <Card className="bg-primary/5 border-primary/20">
-            <CardHeader>
-              <div className="flex items-center gap-3 mb-2">
-                <Recycle className="w-8 h-8 text-primary" />
-                <CardTitle className="text-2xl">
-                  Notre Engagement Environnemental
-                </CardTitle>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <p className="text-muted-foreground">
-                Chez Ò Débarras, nous sommes profondément engagés dans une
-                démarche éco-responsable. Chaque intervention est l'occasion de
-                trier, recycler et valoriser un maximum d'objets et de
-                matériaux.
-              </p>
-              <div className="grid md:grid-cols-3 gap-6 mt-6">
-                <div>
-                  <h4 className="font-semibold mb-2">Tri Systématique</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Nous séparons les objets réutilisables, recyclables et les
-                    déchets ultimes pour optimiser leur traitement.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Partenariats Locaux</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Nous travaillons avec des associations et recycleries corses
-                    pour donner une seconde vie aux objets.
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold mb-2">Traçabilité</h4>
-                  <p className="text-sm text-muted-foreground">
-                    Nous vous fournissons des certificats de traitement et de
-                    recyclage pour une transparence totale.
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+        <Section
+          tone="plaque"
+          layout="split"
+          title="Comment demander un débarras"
+          lead="Cinq étapes, du premier appel aux lieux rendus propres."
+        >
+          <Rows numbered items={howToSteps.map((s) => ({ title: s.name, text: s.text }))} />
+        </Section>
 
-      <CTASection />
+        <CTASection />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

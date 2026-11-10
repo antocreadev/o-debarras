@@ -1,397 +1,244 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import { services, sectors, site } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+type Menu = "services" | "secteurs" | null;
+
+const links = [
+  { name: "Chantiers", href: "/realisations" },
+  { name: "Zones", href: "/zones" },
+  { name: "Nos valeurs", href: "/valeurs" },
+  { name: "Contact", href: "/contact" },
+];
+
+export function Logo({ className }: { className?: string }) {
+  return (
+    <Link
+      href="/"
+      aria-label="Ò Débarras, retour à l'accueil"
+      className={cn("group flex items-center gap-2.5", className)}
+    >
+      <Image
+        src="/logo.svg"
+        alt=""
+        width={40}
+        height={60}
+        className="h-11 w-auto invert transition-transform duration-300 group-hover:-rotate-6"
+        priority
+      />
+      <span className="font-display text-[1.65rem] font-extrabold uppercase leading-none tracking-[0.02em]">
+        Ò Débarras
+      </span>
+    </Link>
+  );
+}
 
 export function Navigation() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isSectorsOpen, setIsSectorsOpen] = useState(false);
-  const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
-  const [isSectorsDropdownOpen, setIsSectorsDropdownOpen] = useState(false);
-  const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const sectorsDropdownRef = useRef<HTMLDivElement>(null);
-  const servicesDropdownRef = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<Menu>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        sectorsDropdownRef.current &&
-        !sectorsDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsSectorsDropdownOpen(false);
-      }
-      if (
-        servicesDropdownRef.current &&
-        !servicesDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsServicesDropdownOpen(false);
+    const onDown = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) setMenu(null);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenu(null);
+        setOpen(false);
       }
     };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
-  const services = [
-    {
-      name: "Particuliers",
-      href: "/services/particuliers",
-      description: "Maisons, appartements, caves, greniers",
-    },
-    {
-      name: "Syndrome de Diogène",
-      href: "/services/diogene",
-      description: "Intervention spécialisée et discrète",
-    },
-    {
-      name: "Professionnels",
-      href: "/services/professionnels",
-      description: "Locaux commerciaux, bureaux, entrepôts",
-    },
-  ];
+  useEffect(() => {
+    setOpen(false);
+    setMenu(null);
+  }, [pathname]);
 
-  const sectors = [
-    {
-      name: "Collectivités & Administrations",
-      href: "/secteurs/collectivites-administrations",
-    },
-    { name: "Sinistres & Assurances", href: "/secteurs/sinistres-assurances" },
-    { name: "Successions & Notaires", href: "/secteurs/successions-notaires" },
-    { name: "Agences Immobilières", href: "/secteurs/agences-immobilieres" },
-    {
-      name: "Mandataires Judiciaires",
-      href: "/secteurs/mandataires-judiciaires",
-    },
-    {
-      name: "Administrateurs d'Immeubles",
-      href: "/secteurs/administrateurs-immeubles",
-    },
-  ];
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const isActive = (href: string) => pathname === href || pathname?.startsWith(href + "/");
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1.0] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled
-          ? "bg-background/98 backdrop-blur-lg shadow-lg"
-          : "bg-background/80 backdrop-blur-md"
-      } border-b border-border/50 gpu-accelerated`}
-      style={{ willChange: isScrolled ? "auto" : "transform" }}
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 bg-maquis-900 text-plaque transition-shadow duration-300",
+        scrolled && "shadow-[0_1px_0_rgb(255_255_255/0.08),0_8px_24px_rgb(0_0_0/0.18)]",
+      )}
     >
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link
-            href="/"
-            className="flex items-center group"
-            aria-label="Retour à l'accueil"
+      <div ref={navRef} className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <Logo />
+
+        <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 whitespace-nowrap lg:flex">
+          {(["services", "secteurs"] as const).map((key) => {
+            const items = key === "services" ? services : sectors;
+            const label = key === "services" ? "Services" : "Secteurs";
+            const active = pathname?.startsWith("/" + key);
+            return (
+              <div key={key} className="relative">
+                <button
+                  type="button"
+                  aria-expanded={menu === key}
+                  aria-controls={`menu-${key}`}
+                  onClick={() => setMenu(menu === key ? null : key)}
+                  className={cn(
+                    "flex items-center gap-1 rounded-md px-2.5 py-2 text-[0.95rem] font-medium text-plaque/80 transition-colors hover:text-plaque",
+                    (active || menu === key) && "text-plaque",
+                  )}
+                >
+                  {label}
+                  <ChevronDown
+                    className={cn("h-4 w-4 transition-transform", menu === key && "rotate-180")}
+                  />
+                </button>
+                <AnimatePresence>
+                  {menu === key && (
+                    <motion.div
+                      id={`menu-${key}`}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.16 }}
+                      className="absolute left-0 top-full mt-3 w-[22rem] rounded-lg bg-plaque p-2 text-encre shadow-[0_20px_50px_-12px_rgb(18_35_21/0.45)]"
+                    >
+                      {items.map((item) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={cn(
+                            "block rounded-md px-3 py-2.5 transition-colors hover:bg-maquis-100",
+                            isActive(item.href) && "bg-maquis-100",
+                          )}
+                        >
+                          <span className="block font-semibold">{item.name}</span>
+                          {"description" in item ? (
+                            <span className="block text-sm text-maquis-700">
+                              {item.description}
+                            </span>
+                          ) : null}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={cn(
+                "rounded-md px-2.5 py-2 text-[0.95rem] font-medium text-plaque/80 transition-colors hover:text-plaque",
+                isActive(l.href) && "text-plaque underline decoration-signal decoration-2 underline-offset-[6px]",
+              )}
+            >
+              {l.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={site.phoneHref}
+            className="plaque hidden items-center gap-2 whitespace-nowrap px-3 py-1.5 text-[1.15rem] font-bold tracking-[0.04em] transition-transform hover:-translate-y-0.5 sm:inline-flex"
           >
-            <Image
-              src="/logo.svg"
-              alt="O Ò Débarras - debarras en Corse"
-              width={112}
-              height={112}
-              className="h-28 w-28 object-contain transition-transform group-hover:scale-110"
-            />
-            <div className="text-2xl font-bold text-foreground tracking-tight relative right-6">
-              Ò DÉBARRAS
-            </div>
-          </Link>
-
-          <div className="hidden lg:flex items-center gap-8">
-            <Link
-              href="/"
-              className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group"
-            >
-              Accueil
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-            </Link>
-
-            {/* Custom Dropdown for Services */}
-            <div className="relative" ref={servicesDropdownRef}>
-              <button
-                onClick={() =>
-                  setIsServicesDropdownOpen(!isServicesDropdownOpen)
-                }
-                className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group flex items-center gap-1"
-              >
-                Services
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform ${
-                    isServicesDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-              </button>
-
-              <AnimatePresence>
-                {isServicesDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 mt-2 w-[320px] rounded-lg shadow-xl border border-border overflow-hidden z-50"
-                    style={{ backgroundColor: "#ffffff" }}
-                  >
-                    <div className="p-3">
-                      {services.map((service) => (
-                        <Link
-                          key={service.href}
-                          href={service.href}
-                          onClick={() => setIsServicesDropdownOpen(false)}
-                          className="block rounded-lg p-3 hover:bg-primary/10 transition-colors"
-                          style={{ color: "#000000" }}
-                        >
-                          <div
-                            className="text-sm font-bold mb-1"
-                            style={{ color: "#000000" }}
-                          >
-                            {service.name}
-                          </div>
-                          <div
-                            className="text-xs opacity-70"
-                            style={{ color: "#000000" }}
-                          >
-                            {service.description}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Custom Dropdown for Secteurs */}
-            <div className="relative" ref={sectorsDropdownRef}>
-              <button
-                onClick={() => setIsSectorsDropdownOpen(!isSectorsDropdownOpen)}
-                className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group flex items-center gap-1"
-              >
-                Secteurs
-                <ChevronDown
-                  className={`w-4 h-4 transition-transform ${
-                    isSectorsDropdownOpen ? "rotate-180" : ""
-                  }`}
-                />
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-              </button>
-
-              <AnimatePresence>
-                {isSectorsDropdownOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute top-full left-0 mt-2 w-[280px] rounded-lg shadow-xl border border-border overflow-hidden z-50"
-                    style={{ backgroundColor: "#ffffff" }}
-                  >
-                    <div className="p-2">
-                      {sectors.map((sector) => (
-                        <Link
-                          key={sector.href}
-                          href={sector.href}
-                          onClick={() => setIsSectorsDropdownOpen(false)}
-                          className="block rounded-lg p-3 hover:bg-primary/10 transition-colors"
-                          style={{ color: "#000000" }}
-                        >
-                          <div
-                            className="text-sm font-medium leading-tight"
-                            style={{ color: "#000000" }}
-                          >
-                            {sector.name}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <Link
-              href="/realisations"
-              className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group"
-            >
-              Réalisations
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-            </Link>
-
-            <Link
-              href="/valeurs"
-              className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group"
-            >
-              Nos Valeurs
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-            </Link>
-            <Link
-              href="/contact"
-              className="text-sm font-semibold text-foreground hover:text-primary transition-colors relative group"
-            >
-              Contact
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full" />
-            </Link>
-            <Button
-              asChild
-              className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl transition-all"
-            >
-              <Link href="/contact">
-                <Phone className="w-4 h-4 mr-2" />
-                Devis Gratuit
-              </Link>
-            </Button>
-          </div>
-
+            <Phone className="h-4 w-4" aria-hidden />
+            {site.phoneDisplay}
+          </a>
           <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-foreground"
-            aria-label={isOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            aria-expanded={isOpen}
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="-mr-2 rounded-md p-2 lg:hidden"
+            aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
           >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {open ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
           </button>
         </div>
-
-        <AnimatePresence mode="wait">
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1.0] }}
-              className="lg:hidden py-4 space-y-4 border-t border-border overflow-hidden"
-            >
-              <Link
-                href="/"
-                className="block text-sm font-medium text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                Accueil
-              </Link>
-
-              <div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsMobileServicesOpen(!isMobileServicesOpen);
-                  }}
-                  className="flex items-center justify-between w-full text-sm font-medium text-foreground hover:text-primary transition-colors"
-                  aria-expanded={isMobileServicesOpen}
-                >
-                  Services
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      isMobileServicesOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {isMobileServicesOpen && (
-                  <div className="mt-2 ml-4 space-y-2">
-                    {services.map((service) => (
-                      <Link
-                        key={service.href}
-                        href={service.href}
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsMobileServicesOpen(false);
-                          setIsOpen(false);
-                        }}
-                      >
-                        {service.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setIsSectorsOpen(!isSectorsOpen);
-                  }}
-                  className="flex items-center justify-between w-full text-sm font-medium text-foreground hover:text-primary transition-colors"
-                  aria-expanded={isSectorsOpen}
-                >
-                  Secteurs
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform ${
-                      isSectorsOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-                {isSectorsOpen && (
-                  <div className="mt-2 ml-4 space-y-2">
-                    {sectors.map((sector) => (
-                      <Link
-                        key={sector.href}
-                        href={sector.href}
-                        className="block text-sm text-muted-foreground hover:text-primary transition-colors"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setIsSectorsOpen(false);
-                          setIsOpen(false);
-                        }}
-                      >
-                        {sector.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <Link
-                href="/realisations"
-                className="block text-sm font-medium text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                Réalisations
-              </Link>
-
-              <Link
-                href="/valeurs"
-                className="block text-sm font-medium text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                Nos Valeurs
-              </Link>
-              <Link
-                href="/contact"
-                className="block text-sm font-medium text-foreground hover:text-primary transition-colors"
-                onClick={() => setIsOpen(false)}
-              >
-                Contact
-              </Link>
-              <Button
-                asChild
-                className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-              >
-                <Link href="/contact" onClick={() => setIsOpen(false)}>
-                  <Phone className="w-4 h-4 mr-2" />
-                  Devis Gratuit
-                </Link>
-              </Button>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
-    </motion.nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="menu-mobile"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="fixed inset-x-0 bottom-0 top-[4.5rem] overflow-y-auto bg-maquis-900 lg:hidden"
+          >
+            <nav aria-label="Navigation mobile" className="wrap flex flex-col gap-8 pb-28 pt-6">
+              <div>
+                <p className="mb-2 text-sm text-lichen">Services</p>
+                {services.map((s) => (
+                  <Link
+                    key={s.href}
+                    href={s.href}
+                    className="block py-1.5 font-display text-[2rem] font-bold leading-tight"
+                  >
+                    {s.name}
+                  </Link>
+                ))}
+              </div>
+              <div>
+                <p className="mb-2 text-sm text-lichen">Pour qui</p>
+                {sectors.map((s) => (
+                  <Link key={s.href} href={s.href} className="block py-1 text-lg text-plaque/90">
+                    {s.name}
+                  </Link>
+                ))}
+              </div>
+              <div className="flex flex-col">
+                {links.map((l) => (
+                  <Link
+                    key={l.href}
+                    href={l.href}
+                    className="py-1.5 font-display text-[2rem] font-bold leading-tight"
+                  >
+                    {l.name}
+                  </Link>
+                ))}
+              </div>
+            </nav>
+            <div className="fixed inset-x-0 bottom-0 border-t border-plaque/10 bg-maquis-950 p-4">
+              <a
+                href={site.phoneHref}
+                className="plaque flex w-full items-center justify-center gap-2 py-3 text-[1.4rem] font-bold tracking-[0.04em]"
+              >
+                <Phone className="h-5 w-5" aria-hidden />
+                {site.phoneDisplay}
+              </a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }

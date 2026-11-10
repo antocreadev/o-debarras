@@ -54,7 +54,7 @@ export function StructuredData() {
         ],
         sameAs: [
           "https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/",
-          "https://www.instagram.com/o_debarras/",
+          "https://www.instagram.com/odebarras/",
         ],
         knowsAbout: [
           "Débarras de maison",

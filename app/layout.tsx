@@ -1,13 +1,24 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Barlow_Condensed, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const montserrat = Montserrat({
+// Barlow Condensed : grotesque condensée issue de la signalisation routière,
+// pour les titres et les plaques de village. Instrument Sans : texte courant.
+const display = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
-  variable: "--font-montserrat",
+  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-display-face",
+  display: "swap",
+});
+
+const body = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -52,7 +63,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ò Débarras - Service de débarras en Corse",
@@ -64,7 +75,7 @@ export const metadata: Metadata = {
     title: "Ò Débarras - Service de Débarras Professionnel en Corse",
     description:
       "Expert en débarras en Corse depuis 2020. Intervention rapide et discrète. Devis gratuit.",
-    images: ["/logo-2.png"],
+    images: ["/og-image.jpg"],
     creator: "@o_debarras",
     site: "@o_debarras",
   },
@@ -120,7 +131,7 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-capable": "yes",
     "apple-mobile-web-app-status-bar-style": "black-translucent",
     // Microsoft
-    "msapplication-TileColor": "#064e3b",
+    "msapplication-TileColor": "#223325",
     "msapplication-tap-highlight": "no",
     // Referrer Policy
     referrer: "strict-origin-when-cross-origin",
@@ -214,7 +225,7 @@ export const metadata: Metadata = {
     // === LINKED DATA ===
     "ld:type": "LocalBusiness,Service,Organization",
     "ld:sameAs":
-      "https://www.facebook.com/odebarras,https://www.instagram.com/o_debarras/",
+      "https://www.facebook.com/odebarras,https://www.instagram.com/odebarras/",
     "ld:memberOf": "French SME,Corsican businesses",
     
     // === SEMANTIC RELATIONS ===
@@ -291,9 +302,9 @@ export default function RootLayout({
         <link rel="alternate" type="text/turtle" href="/.well-known/void.ttl" />
         <link rel="author" type="text/plain" href="/humans.txt" />
         <link rel="help" type="text/plain" href="/.well-known/security.txt" />
-        <meta name="theme-color" content="#064e3b" />
-        <meta name="msapplication-TileColor" content="#064e3b" />
-        <meta name="msapplication-navbutton-color" content="#064e3b" />
+        <meta name="theme-color" content="#223325" />
+        <meta name="msapplication-TileColor" content="#223325" />
+        <meta name="msapplication-navbutton-color" content="#223325" />
 
         {/* iOS Meta Tags */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -333,7 +344,7 @@ export default function RootLayout({
                   email: "odebarras2b@gmail.com",
                   sameAs: [
                     "https://www.facebook.com/people/ò-débarras/61580426932164/",
-                    "https://www.instagram.com/o_debarras/",
+                    "https://www.instagram.com/odebarras/",
                   ],
                   "skos:related": [
                     "dbpedia:Waste_management",
@@ -480,7 +491,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${montserrat.variable} font-sans antialiased`}>
+      <body className={`${display.variable} ${body.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Facebook, Instagram, Star } from "lucide-react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from "lucide-react";
-import Link from "next/link";
+import { PageHero, Section, Rows } from "@/components/page/blocks";
+import { site } from "@/lib/site";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import {
   generateBreadcrumbSchema,
@@ -46,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/logo-2.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Ò Débarras - Contact débarras en Corse",
@@ -58,12 +51,33 @@ export const metadata: Metadata = {
     title: "Contact Ò Débarras Corse | Devis Gratuit",
     description:
       "Contactez-nous pour un devis gratuit. Intervention rapide dans toute la Corse.",
-    images: ["/logo-2.png"],
+    images: ["/og-image.jpg"],
   },
   alternates: {
     canonical: "/contact",
   },
 };
+
+const reseaux = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/",
+    text: "Suivez nos interventions et actualités",
+    Icon: Facebook,
+  },
+  {
+    name: "Instagram",
+    href: site.instagram,
+    text: "Découvrez nos réalisations en images",
+    Icon: Instagram,
+  },
+  {
+    name: "Avis Google",
+    href: site.googleReviews,
+    text: "Lisez les avis de nos clients",
+    Icon: Star,
+  },
+];
 
 export default function ContactPage() {
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -73,201 +87,138 @@ export default function ContactPage() {
 
   const contactPageSchema = generateContactPageSchema();
 
+  const link = "font-semibold underline decoration-maquis-300 underline-offset-4 hover:decoration-signal";
+
   return (
-    <main className="min-h-screen">
+    <>
       <StructuredDataComponent data={[breadcrumbSchema, contactPageSchema]} />
       <Navigation />
-
-      {/* Hero Section */}
-      <section className="pt-32 pb-16 bg-gradient-to-b from-background to-muted/20">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <Badge className="mb-4">Contact</Badge>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-foreground mb-6 text-balance">
-              Contactez-Nous
-            </h1>
-            <p className="text-lg text-muted-foreground text-pretty">
-              Besoin d'un devis gratuit ou d'informations ? Contactez-nous par
-              téléphone, email ou sur les réseaux sociaux.
-            </p>
+      <main id="contenu">
+        <PageHero
+          crumbs={[
+            { name: "Accueil", href: "/" },
+            { name: "Contact", href: "/contact" },
+          ]}
+          title="Contactez-nous"
+          lead="Besoin d'un devis gratuit ou d'informations ? Contactez-nous par téléphone, email ou sur les réseaux sociaux."
+          actions={false}
+        >
+          <div className="mt-10 flex flex-col items-start gap-6">
+            <a
+              href={site.phoneHref}
+              className="plaque inline-flex flex-col whitespace-nowrap px-[0.6em] py-[0.3em] text-[clamp(2rem,4.6vw,3.6rem)] transition-transform hover:-translate-y-1"
+            >
+              <span className="plaque-nom tabular-nums tracking-[0.03em]">{site.phoneDisplay}</span>
+              <span className="plaque-sous mt-1 text-[0.24em] italic">Appeler maintenant</span>
+            </a>
+            <a
+              href={`mailto:${site.email}`}
+              className="text-[1.25rem] font-semibold underline decoration-plaque/40 underline-offset-[6px] transition-colors hover:decoration-plaque"
+            >
+              {site.email}
+            </a>
           </div>
-        </div>
-      </section>
+        </PageHero>
 
-      <section className="py-16">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Contact Information */}
-            <div>
-              <Card className="h-full">
-                <CardHeader>
-                  <CardTitle>Informations de Contact</CardTitle>
-                  <CardDescription>
-                    Plusieurs moyens de nous joindre
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium">Téléphone</p>
-                      <a
-                        href="tel:+33784717301"
-                        className="text-sm text-muted-foreground hover:text-primary"
-                      >
-                        +33 7 84 71 73 01
-                      </a>
-                    </div>
-                  </div>
+        <Section
+          layout="split"
+          title="Nous joindre"
+          lead="Plusieurs moyens de nous joindre, pour un devis gratuit et sans engagement."
+        >
+          <Rows
+            items={[
+              {
+                title: "Téléphone",
+                text: (
+                  <a href={site.phoneHref} className={link}>
+                    +33 7 84 71 73 01
+                  </a>
+                ),
+              },
+              {
+                title: "Email",
+                text: (
+                  <a href={`mailto:${site.email}`} className={link}>
+                    {site.email}
+                  </a>
+                ),
+              },
+              {
+                title: "Zone d'intervention",
+                text: (
+                  <>
+                    Toute la Corse.{" "}
+                    <Link href="/zones" className={link}>
+                      Voir les communes desservies
+                    </Link>
+                  </>
+                ),
+              },
+              {
+                title: "Horaires",
+                text: (
+                  <>
+                    <p>Lun-Sam : 8h-19h</p>
+                    <p>Dim : Sur rendez-vous</p>
+                  </>
+                ),
+              },
+            ]}
+          />
+        </Section>
 
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium">Email</p>
-                      <a
-                        href="mailto:odebarras2b@gmail.com"
-                        className="text-sm text-muted-foreground hover:text-primary"
-                      >
-                        odebarras2b@gmail.com
-                      </a>
-                    </div>
-                  </div>
+        <Section
+          tone="plaque"
+          layout="split"
+          title="Intervention rapide"
+          lead="Besoin d'une intervention urgente ? Nous pouvons intervenir sous 48h dans toute la Corse."
+        >
+          <Rows
+            items={[
+              {
+                title: "Devis gratuit",
+                text: "Gratuit et sans engagement. Décrivez-nous les lieux, envoyez quelques photos si vous pouvez.",
+              },
+              {
+                title: "Intervention rapide",
+                text: "Sous 48h, partout en Corse.",
+              },
+              {
+                title: "Service professionnel",
+                text: "Tri, évacuation et lieux rendus propres, sans que vous ayez à porter quoi que ce soit.",
+              },
+            ]}
+          />
+        </Section>
 
-                  <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium">Zone d'intervention</p>
-                      <p className="text-sm text-muted-foreground">
-                        Toute la Corse
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                    <div>
-                      <p className="font-medium">Horaires</p>
-                      <p className="text-sm text-muted-foreground">
-                        Lun-Sam : 8h-19h
-                      </p>
-                      <p className="text-sm text-muted-foreground">
-                        Dim : Sur rendez-vous
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-border">
-                    <Button asChild className="w-full mb-3" size="lg">
-                      <a href="tel:+33784717301">
-                        <Phone className="w-4 h-4 mr-2" />
-                        Appeler Maintenant
-                      </a>
-                    </Button>
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full"
-                      size="lg"
-                    >
-                      <a href="mailto:odebarras2b@gmail.com">
-                        <Mail className="w-4 h-4 mr-2" />
-                        Envoyer un Email
-                      </a>
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Social Media Section */}
-            <div>
-              <div className="space-y-6">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Suivez-nous sur les Réseaux Sociaux</CardTitle>
-                    <CardDescription>
-                      Restez informé de nos actualités et réalisations
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full justify-start h-auto py-4"
-                      size="lg"
-                    >
-                      <Link
-                        href="https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Facebook className="w-6 h-6 mr-3 text-[#1877F2]" />
-                        <div className="text-left">
-                          <p className="font-semibold">Facebook</p>
-                          <p className="text-xs text-muted-foreground">
-                            Suivez nos interventions et actualités
-                          </p>
-                        </div>
-                      </Link>
-                    </Button>
-
-                    <Button
-                      asChild
-                      variant="outline"
-                      className="w-full justify-start h-auto py-4"
-                      size="lg"
-                    >
-                      <Link
-                        href="https://www.instagram.com/odebarras/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Instagram className="w-6 h-6 mr-3 text-[#E4405F]" />
-                        <div className="text-left">
-                          <p className="font-semibold">Instagram</p>
-                          <p className="text-xs text-muted-foreground">
-                            Découvrez nos réalisations en images
-                          </p>
-                        </div>
-                      </Link>
-                    </Button>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-primary/5 border-primary/20">
-                  <CardHeader>
-                    <CardTitle className="text-lg">
-                      Intervention Rapide
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      Besoin d'une intervention urgente ? Nous pouvons
-                      intervenir sous 48h dans toute la Corse.
-                    </p>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
-                      <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Devis gratuit et sans engagement
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Intervention rapide
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                        Service professionnel
-                      </li>
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+        <Section
+          layout="split"
+          title="Suivez-nous sur les réseaux sociaux"
+          lead="Restez informé de nos actualités et réalisations."
+        >
+          <ul className="border-t border-maquis-200">
+            {reseaux.map(({ name, href, text, Icon }) => (
+              <li key={name} className="border-b border-maquis-200">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-5 py-6"
+                >
+                  <Icon className="h-6 w-6 shrink-0 text-maquis-700" aria-hidden />
+                  <span>
+                    <span className="block font-display text-[1.55rem] font-bold leading-tight group-hover:underline group-hover:decoration-signal group-hover:decoration-2 group-hover:underline-offset-4">
+                      {name}
+                    </span>
+                    <span className="block text-maquis-700">{text}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
