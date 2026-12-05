@@ -3,6 +3,10 @@ import { withPayload } from "@payloadcms/next/withPayload";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   compress: true,
+  // anciennes maquettes (choix du design) : renvoyées vers l'accueil
+  async redirects() {
+    return ["v1", "v2", "v3", "v4", "v5"].map((v) => ({ source: `/${v}`, destination: "/", permanent: false }));
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

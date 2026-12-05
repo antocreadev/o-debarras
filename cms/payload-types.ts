@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    pages: Page;
     chantiers: Chantier;
     avis: Avi;
     services: Service;
@@ -80,6 +81,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    pages: PagesSelect<false> | PagesSelect<true>;
     chantiers: ChantiersSelect<false> | ChantiersSelect<true>;
     avis: AvisSelect<false> | AvisSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
@@ -132,38 +134,810 @@ export interface UtilisateurAuthOperations {
   };
 }
 /**
- * Vos chantiers avec une photo avant et une photo après. Ils s'affichent sur la page « Réalisations » du site. Cliquez sur « Créer » pour en ajouter un.
+ * Toutes les pages du site, hors accueil. Ouvrez une page, modifiez ses textes ou ses photos, puis cliquez sur « Sauvegarder » : le site est mis à jour en moins d'une minute.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "chantiers".
+ * via the `definition` "pages".
  */
-export interface Chantier {
+export interface Page {
   id: number;
+  nom: string;
+  chemin: string;
+  modele: 'page' | 'secteur' | 'legal';
+  ordre?: number | null;
+  surtitre?: string | null;
   titre: string;
-  lieu: string;
   texte?: string | null;
+  filAriane?: string | null;
+  bouton?: string | null;
+  majLe?: string | null;
   /**
-   * Par exemple « 8 fourgons », « 80 m³ », « 3 jours ».
+   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
    */
-  chiffres?:
+  image?: (number | null) | Media;
+  imageRepli?: string | null;
+  imageAlt?: string | null;
+  encadre?: {
+    type?: ('aucun' | 'liste' | 'chiffre' | 'urgence' | 'telephone' | 'services') | null;
+    titre?: string | null;
+    points?:
+      | {
+          texte: string;
+          id?: string | null;
+        }[]
+      | null;
+    valeur?: string | null;
+    suffixe?: string | null;
+    texte?: string | null;
+  };
+  sections?:
+    | (
+        | {
+            surtitre?: string | null;
+            titre: string;
+            accroche?: string | null;
+            paragraphes?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            encadreIcone?:
+              | (
+                  | 'horloge'
+                  | 'eclair'
+                  | 'bouclier'
+                  | 'alerte'
+                  | 'cadenas'
+                  | 'coeur'
+                  | 'mains'
+                  | 'equipe'
+                  | 'document'
+                  | 'documentValide'
+                  | 'valide'
+                  | 'balance'
+                  | 'recyclage'
+                  | 'etincelles'
+                  | 'courbe'
+                  | 'medaille'
+                  | 'maison'
+                  | 'carton'
+                  | 'entrepot'
+                  | 'immeuble'
+                  | 'mallette'
+                  | 'boutique'
+                  | 'mairie'
+                  | 'canape'
+                  | 'ordinateur'
+                  | 'livre'
+                  | 'vetement'
+                  | 'arbre'
+                  | 'bulle'
+                  | 'flamme'
+                  | 'goutte'
+                  | 'orage'
+                  | 'telephone'
+                  | 'repere'
+                  | 'camion'
+                )
+              | null;
+            encadreTitre?: string | null;
+            encadre?: string | null;
+            etiquettesTitre?: string | null;
+            etiquettes?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'intro';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            style: 'rangees' | 'atouts' | 'grille' | 'cases' | 'locaux' | 'garanties';
+            colonnes?: ('2' | '3' | '4') | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  lien?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            finTitre?: string | null;
+            finTexte?: string | null;
+            finLienTexte?: string | null;
+            finLien?: string | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cartes';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            style: 'frise' | 'processus';
+            boutonTexte?: string | null;
+            boutonLien?: string | null;
+            elements?:
+              | {
+                  titre: string;
+                  texte?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'etapes';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            image?: (number | null) | Media;
+            imageRepli?: string | null;
+            imageAlt?: string | null;
+            photoADroite?: boolean | null;
+            paysage?: boolean | null;
+            paragraphes?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            styleElements?: ('numeros' | 'icones') | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'photoTexte';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            paragraphes?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            encadreTitre?: string | null;
+            puces?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  lien?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'texteEncadre';
+          }
+        | {
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            avant?: (number | null) | Media;
+            avantRepli?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            apres?: (number | null) | Media;
+            apresRepli?: string | null;
+            alt?: string | null;
+            lieu?: string | null;
+            titre: string;
+            texte?: string | null;
+            chiffres?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            photoADroite?: boolean | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'preuve';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            boutonTexte?: string | null;
+            boutonLien?: string | null;
+            photos?:
+              | {
+                  titre: string;
+                  paysage?: boolean | null;
+                  /**
+                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   */
+                  avant?: (number | null) | Media;
+                  avantRepli?: string | null;
+                  /**
+                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   */
+                  apres?: (number | null) | Media;
+                  apresRepli?: string | null;
+                  alt?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'galerie';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            questions?:
+              | {
+                  question: string;
+                  reponse: string;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'faq';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            boutonTexte?: string | null;
+            services?:
+              | {
+                  titre: string;
+                  lien: string;
+                  /**
+                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   */
+                  image?: (number | null) | Media;
+                  imageRepli?: string | null;
+                  imageAlt?: string | null;
+                  paysage?: boolean | null;
+                  texte?: string | null;
+                  puces?:
+                    | {
+                        texte: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'services';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'engagement';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            image?: (number | null) | Media;
+            imageRepli?: string | null;
+            imageAlt?: string | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  engagement?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'valeurs';
+          }
+        | {
+            surtitre?: string | null;
+            citation: string;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            image?: (number | null) | Media;
+            imageRepli?: string | null;
+            imageAlt?: string | null;
+            elements?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'manifeste';
+          }
+        | {
+            surtitre?: string | null;
+            titre: string;
+            texte?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            avant?: (number | null) | Media;
+            avantRepli?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            apres?: (number | null) | Media;
+            apresRepli?: string | null;
+            lieu?: string | null;
+            legende?: string | null;
+            icone1?:
+              | (
+                  | 'horloge'
+                  | 'eclair'
+                  | 'bouclier'
+                  | 'alerte'
+                  | 'cadenas'
+                  | 'coeur'
+                  | 'mains'
+                  | 'equipe'
+                  | 'document'
+                  | 'documentValide'
+                  | 'valide'
+                  | 'balance'
+                  | 'recyclage'
+                  | 'etincelles'
+                  | 'courbe'
+                  | 'medaille'
+                  | 'maison'
+                  | 'carton'
+                  | 'entrepot'
+                  | 'immeuble'
+                  | 'mallette'
+                  | 'boutique'
+                  | 'mairie'
+                  | 'canape'
+                  | 'ordinateur'
+                  | 'livre'
+                  | 'vetement'
+                  | 'arbre'
+                  | 'bulle'
+                  | 'flamme'
+                  | 'goutte'
+                  | 'orage'
+                  | 'telephone'
+                  | 'repere'
+                  | 'camion'
+                )
+              | null;
+            titre1?: string | null;
+            texte1?: string | null;
+            puces1?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            lienTexte1?: string | null;
+            lien1?: string | null;
+            /**
+             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             */
+            image2?: (number | null) | Media;
+            image2Repli?: string | null;
+            image2Alt?: string | null;
+            icone2?:
+              | (
+                  | 'horloge'
+                  | 'eclair'
+                  | 'bouclier'
+                  | 'alerte'
+                  | 'cadenas'
+                  | 'coeur'
+                  | 'mains'
+                  | 'equipe'
+                  | 'document'
+                  | 'documentValide'
+                  | 'valide'
+                  | 'balance'
+                  | 'recyclage'
+                  | 'etincelles'
+                  | 'courbe'
+                  | 'medaille'
+                  | 'maison'
+                  | 'carton'
+                  | 'entrepot'
+                  | 'immeuble'
+                  | 'mallette'
+                  | 'boutique'
+                  | 'mairie'
+                  | 'canape'
+                  | 'ordinateur'
+                  | 'livre'
+                  | 'vetement'
+                  | 'arbre'
+                  | 'bulle'
+                  | 'flamme'
+                  | 'goutte'
+                  | 'orage'
+                  | 'telephone'
+                  | 'repere'
+                  | 'camion'
+                )
+              | null;
+            titre2?: string | null;
+            texte2?: string | null;
+            puces2?:
+              | {
+                  texte: string;
+                  id?: string | null;
+                }[]
+              | null;
+            cartes?:
+              | {
+                  icone?:
+                    | (
+                        | 'horloge'
+                        | 'eclair'
+                        | 'bouclier'
+                        | 'alerte'
+                        | 'cadenas'
+                        | 'coeur'
+                        | 'mains'
+                        | 'equipe'
+                        | 'document'
+                        | 'documentValide'
+                        | 'valide'
+                        | 'balance'
+                        | 'recyclage'
+                        | 'etincelles'
+                        | 'courbe'
+                        | 'medaille'
+                        | 'maison'
+                        | 'carton'
+                        | 'entrepot'
+                        | 'immeuble'
+                        | 'mallette'
+                        | 'boutique'
+                        | 'mairie'
+                        | 'canape'
+                        | 'ordinateur'
+                        | 'livre'
+                        | 'vetement'
+                        | 'arbre'
+                        | 'bulle'
+                        | 'flamme'
+                        | 'goutte'
+                        | 'orage'
+                        | 'telephone'
+                        | 'repere'
+                        | 'camion'
+                      )
+                    | null;
+                  titre: string;
+                  texte?: string | null;
+                  puces?:
+                    | {
+                        texte: string;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'engagements';
+          }
+        | {
+            titre?: string | null;
+            fond?: ('auto' | 'clair' | 'beige' | 'nuit') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'autresSecteurs';
+          }
+      )[]
+    | null;
+  /**
+   * Une ligne vide sépare deux paragraphes. Une ligne qui commence par « - » fait une liste. Des lignes « Libellé | Valeur » font un tableau. Écrivez {email} et {telephone} pour vos coordonnées.
+   */
+  articles?:
     | {
-        valeur: string;
+        titre: string;
+        texte: string;
         id?: string | null;
       }[]
     | null;
-  avant: number | Media;
-  apres: number | Media;
+  ctaTitre?: string | null;
+  ctaTexte?: string | null;
   /**
-   * C'est ce lien que le bouton « Voir la vidéo » ouvre en priorité. Sur Facebook : « Partager » puis « Copier le lien ».
+   * 60 caractères environ.
    */
-  facebook?: string | null;
-  instagram?: string | null;
-  afficher?: boolean | null;
-  accueil?: boolean | null;
+  seoTitre?: string | null;
   /**
-   * 1 = en premier.
+   * 150 caractères environ.
    */
-  ordre?: number | null;
+  seoDescription?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -200,6 +974,42 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * Vos chantiers avec une photo avant et une photo après. Ils s'affichent sur la page « Réalisations » du site. Cliquez sur « Créer » pour en ajouter un.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "chantiers".
+ */
+export interface Chantier {
+  id: number;
+  titre: string;
+  lieu: string;
+  texte?: string | null;
+  /**
+   * Par exemple « 8 fourgons », « 80 m³ », « 3 jours ».
+   */
+  chiffres?:
+    | {
+        valeur: string;
+        id?: string | null;
+      }[]
+    | null;
+  avant: number | Media;
+  apres: number | Media;
+  /**
+   * C'est ce lien que le bouton « Voir la vidéo » ouvre en priorité. Sur Facebook : « Partager » puis « Copier le lien ».
+   */
+  facebook?: string | null;
+  instagram?: string | null;
+  afficher?: boolean | null;
+  accueil?: boolean | null;
+  /**
+   * 1 = en premier.
+   */
+  ordre?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Quand vous recevez un nouvel avis (Google, PagesJaunes, Facebook…), recopiez-le ici : il apparaît dans le carrousel « Avis » de la page d'accueil. Pensez aussi à mettre à jour le nombre d'avis dans « Coordonnées ».
@@ -330,6 +1140,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'pages';
+        value: number | Page;
+      } | null)
+    | ({
         relationTo: 'chantiers';
         value: number | Chantier;
       } | null)
@@ -394,6 +1208,402 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  nom?: T;
+  chemin?: T;
+  modele?: T;
+  ordre?: T;
+  surtitre?: T;
+  titre?: T;
+  texte?: T;
+  filAriane?: T;
+  bouton?: T;
+  majLe?: T;
+  image?: T;
+  imageRepli?: T;
+  imageAlt?: T;
+  encadre?:
+    | T
+    | {
+        type?: T;
+        titre?: T;
+        points?:
+          | T
+          | {
+              texte?: T;
+              id?: T;
+            };
+        valeur?: T;
+        suffixe?: T;
+        texte?: T;
+      };
+  sections?:
+    | T
+    | {
+        intro?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              accroche?: T;
+              paragraphes?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              encadreIcone?: T;
+              encadreTitre?: T;
+              encadre?: T;
+              etiquettesTitre?: T;
+              etiquettes?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        cartes?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              style?: T;
+              colonnes?: T;
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    lien?: T;
+                    id?: T;
+                  };
+              finTitre?: T;
+              finTexte?: T;
+              finLienTexte?: T;
+              finLien?: T;
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        etapes?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              style?: T;
+              boutonTexte?: T;
+              boutonLien?: T;
+              elements?:
+                | T
+                | {
+                    titre?: T;
+                    texte?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        photoTexte?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              image?: T;
+              imageRepli?: T;
+              imageAlt?: T;
+              photoADroite?: T;
+              paysage?: T;
+              paragraphes?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              styleElements?: T;
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        texteEncadre?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              paragraphes?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              encadreTitre?: T;
+              puces?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    lien?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        preuve?:
+          | T
+          | {
+              avant?: T;
+              avantRepli?: T;
+              apres?: T;
+              apresRepli?: T;
+              alt?: T;
+              lieu?: T;
+              titre?: T;
+              texte?: T;
+              chiffres?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              photoADroite?: T;
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        galerie?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              boutonTexte?: T;
+              boutonLien?: T;
+              photos?:
+                | T
+                | {
+                    titre?: T;
+                    paysage?: T;
+                    avant?: T;
+                    avantRepli?: T;
+                    apres?: T;
+                    apresRepli?: T;
+                    alt?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        faq?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              questions?:
+                | T
+                | {
+                    question?: T;
+                    reponse?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        services?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              boutonTexte?: T;
+              services?:
+                | T
+                | {
+                    titre?: T;
+                    lien?: T;
+                    image?: T;
+                    imageRepli?: T;
+                    imageAlt?: T;
+                    paysage?: T;
+                    texte?: T;
+                    puces?:
+                      | T
+                      | {
+                          texte?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        engagement?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        valeurs?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              image?: T;
+              imageRepli?: T;
+              imageAlt?: T;
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    engagement?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        manifeste?:
+          | T
+          | {
+              surtitre?: T;
+              citation?: T;
+              image?: T;
+              imageRepli?: T;
+              imageAlt?: T;
+              elements?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        engagements?:
+          | T
+          | {
+              surtitre?: T;
+              titre?: T;
+              texte?: T;
+              avant?: T;
+              avantRepli?: T;
+              apres?: T;
+              apresRepli?: T;
+              lieu?: T;
+              legende?: T;
+              icone1?: T;
+              titre1?: T;
+              texte1?: T;
+              puces1?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              lienTexte1?: T;
+              lien1?: T;
+              image2?: T;
+              image2Repli?: T;
+              image2Alt?: T;
+              icone2?: T;
+              titre2?: T;
+              texte2?: T;
+              puces2?:
+                | T
+                | {
+                    texte?: T;
+                    id?: T;
+                  };
+              cartes?:
+                | T
+                | {
+                    icone?: T;
+                    titre?: T;
+                    texte?: T;
+                    puces?:
+                      | T
+                      | {
+                          texte?: T;
+                          id?: T;
+                        };
+                    id?: T;
+                  };
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+        autresSecteurs?:
+          | T
+          | {
+              titre?: T;
+              fond?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
+  articles?:
+    | T
+    | {
+        titre?: T;
+        texte?: T;
+        id?: T;
+      };
+  ctaTitre?: T;
+  ctaTexte?: T;
+  seoTitre?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

@@ -1,6 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ArrowUpRight, Camera, FileText, Home, Images, MapPinned, Phone, Star } from "lucide-react";
+
+type PageListe = { id: number; nom: string; chemin: string };
 
 type Usage = {
   medias: { utilise: number; limite: number; fichiers: number };
@@ -54,6 +57,14 @@ function Jauge({ titre, aide, utilise, limite, detail }: { titre: string; aide: 
 export function QuotaDashboard() {
   const [usage, setUsage] = useState<Usage | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [pages, setPages] = useState<PageListe[]>([]);
+
+  useEffect(() => {
+    fetch("/api/pages?limit=50&depth=0&sort=ordre&select[nom]=true&select[chemin]=true", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : { docs: [] }))
+      .then((r) => setPages(r.docs ?? []))
+      .catch(() => {});
+  }, []);
 
   const charger = useCallback(async () => {
     try {
@@ -78,50 +89,72 @@ export function QuotaDashboard() {
   }, [charger]);
 
   const actions = [
-    { titre: "Modifier la page d'accueil", texte: "Titres, textes, étapes, publics… section par section.", href: "/admin/globals/accueil", icone: "✏️" },
-    { titre: "Ajouter une réalisation", texte: "Un chantier avec sa photo avant et sa photo après.", href: "/admin/collections/chantiers/create", icone: "📸" },
-    { titre: "Ajouter un avis client", texte: "Recopiez un avis Google, PagesJaunes ou Facebook.", href: "/admin/collections/avis/create", icone: "⭐" },
-    { titre: "Téléphone et email", texte: "Les coordonnées affichées partout sur le site.", href: "/admin/globals/infos", icone: "📞" },
-    { titre: "Zones et communes", texte: "Les 10 zones de la Corse et leurs communes.", href: "/admin/collections/zones", icone: "🗺️" },
-    { titre: "Voir le site", texte: "Ouvrir le site dans un nouvel onglet.", href: "/", icone: "↗", externe: true },
+    { titre: "Page d'accueil", texte: "Vidéo, titres et textes, section par section.", href: "/admin/globals/accueil", Icone: Home },
+    { titre: "Ajouter une réalisation", texte: "Un chantier avec sa photo avant et sa photo après.", href: "/admin/collections/chantiers/create", Icone: Camera },
+    { titre: "Ajouter un avis client", texte: "Recopiez un avis Google ou Facebook.", href: "/admin/collections/avis/create", Icone: Star },
+    { titre: "Téléphone, email, avis", texte: "Les coordonnées et la note Google affichées partout.", href: "/admin/globals/infos", Icone: Phone },
+    { titre: "Photos et vidéos", texte: "Toutes les photos envoyées sur le site.", href: "/admin/collections/medias", Icone: Images },
+    { titre: "Zones et communes", texte: "Les zones de la Corse et leurs communes.", href: "/admin/collections/zones", Icone: MapPinned },
+  ];
+  const groupes = [
+    { titre: "Services", pages: pages.filter((p) => p.chemin.startsWith("services")) },
+    { titre: "Secteurs", pages: pages.filter((p) => p.chemin.startsWith("secteurs")) },
+    { titre: "Autres pages", pages: pages.filter((p) => !/^(services|secteurs)/.test(p.chemin)) },
   ];
 
   return (
-    <section style={{ marginBottom: 36 }}>
-      <h2 style={{ margin: 0, fontSize: 26 }}>Que voulez-vous faire ?</h2>
-      <p style={{ margin: "6px 0 18px", color: "var(--theme-elevation-600)" }}>
-        Choisissez une action. Après « Sauvegarder », le site se met à jour tout seul en moins d'une minute.
-      </p>
-      <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
-        {actions.map((a) => (
-          <a
-            key={a.href}
-            href={a.href}
-            target={a.externe ? "_blank" : undefined}
-            rel={a.externe ? "noopener noreferrer" : undefined}
-            style={{
-              display: "block",
-              padding: "18px 18px 16px",
-              borderRadius: 12,
-              border: "1px solid var(--theme-elevation-150)",
-              background: "var(--theme-elevation-0)",
-              textDecoration: "none",
-              color: "inherit",
-            }}
-          >
-            <span style={{ fontSize: 26, lineHeight: 1 }} aria-hidden>{a.icone}</span>
-            <strong style={{ display: "block", marginTop: 10, fontSize: 16 }}>{a.titre}</strong>
-            <span style={{ display: "block", marginTop: 4, fontSize: 13.5, color: "var(--theme-elevation-600)", lineHeight: 1.45 }}>{a.texte}</span>
+    <section className="tableau">
+      <div className="tableau__haut">
+        <div>
+          <h2 className="tableau__titre">Bonjour, que voulez-vous modifier&nbsp;?</h2>
+          <p className="tableau__intro">Après « Sauvegarder », le site se met à jour tout seul en moins d'une minute.</p>
+        </div>
+        <a className="tableau__voir" href="/" target="_blank" rel="noopener noreferrer">
+          Voir le site <ArrowUpRight size={16} aria-hidden />
+        </a>
+      </div>
+      <div className="tableau__actions">
+        {actions.map(({ Icone, ...a }) => (
+          <a key={a.href} href={a.href} className="tableau__action">
+            <span className="tableau__icone" aria-hidden>
+              <Icone size={20} strokeWidth={1.75} />
+            </span>
+            <strong>{a.titre}</strong>
+            <span>{a.texte}</span>
           </a>
         ))}
       </div>
+
+      {pages.length ? (
+        <div className="tableau__pages">
+          <h3 className="tableau__sous-titre">
+            <FileText size={18} aria-hidden /> Les autres pages du site
+          </h3>
+          <div className="tableau__groupes">
+            {groupes.map((g) =>
+              g.pages.length ? (
+                <div key={g.titre}>
+                  <p className="tableau__groupe">{g.titre}</p>
+                  <ul>
+                    {g.pages.map((p) => (
+                      <li key={p.id}>
+                        <a href={`/admin/collections/pages/${p.id}`}>{p.nom.replace(/^(Services|Secteur) · /, "")}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null,
+            )}
+          </div>
+        </div>
+      ) : null}
 
       <div style={{ display: "flex", justifyContent: "flex-end", marginTop: 26 }}>
         <button type="button" onClick={charger} className="btn btn--style-secondary btn--size-small" style={{ margin: 0 }}>
           Actualiser l'espace utilisé
         </button>
       </div>
-      <h3 style={{ margin: "8px 0 12px", fontSize: 18 }}>Espace utilisé (en temps réel)</h3>
+      <h3 className="tableau__sous-titre" style={{ marginTop: 0 }}>Espace utilisé</h3>
       {erreur ? <p style={{ color: "#c62828" }}>{erreur}</p> : null}
       {usage ? (
         <div style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>

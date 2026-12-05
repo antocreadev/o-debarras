@@ -11,3 +11,13 @@ export function Logo() {
 export function Icon() {
   return <img src="/logo.svg" alt="Ò Débarras" width={18} height={27} style={{ height: 27, width: "auto" }} />;
 }
+
+/** Phrase d'accueil sur la page de connexion. */
+export function AccueilConnexion() {
+  return (
+    <div className="connexion-accueil">
+      <h1>Bienvenue</h1>
+      <p>Connectez-vous pour modifier les textes et les photos de votre site.</p>
+    </div>
+  );
+}

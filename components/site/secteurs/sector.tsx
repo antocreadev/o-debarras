@@ -295,7 +295,11 @@ export function ChantierProof({
   title,
   text,
   reverse,
+  lieu: lieuDonne,
+  chiffres: chiffresDonnes,
 }: {
+  lieu?: string;
+  chiffres?: string[];
   slug?: string;
   avant?: string;
   apres?: string;
@@ -308,24 +312,26 @@ export function ChantierProof({
   const img = { avant: c?.avant ?? avant ?? "", apres: c?.apres ?? apres ?? "" };
   const titre = c?.titre ?? title ?? "";
   const texte = c?.texte ?? text;
+  const lieu = c?.lieu ?? lieuDonne;
+  const chiffres = c?.chiffres ?? chiffresDonnes ?? [];
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-16">
       {/* photos verticales (3:4) d'environ 700 px : cadre vertical, jamais plus large que 540 px */}
       <Reveal variant="clip" className={cx("w-full max-w-[540px] overflow-hidden rounded-[22px] lg:justify-self-center", reverse && "lg:order-2")}>
-        <BeforeAfter avant={img.avant} apres={img.apres} alt={alt ?? (c ? `${c.titre}, ${c.lieu}` : titre)} className="aspect-[3/4]" sizes="(min-width: 640px) 540px, 100vw" />
+        <BeforeAfter avant={img.avant} apres={img.apres} alt={alt ?? (lieu ? `${titre}, ${lieu}` : titre)} className="aspect-[3/4]" sizes="(min-width: 640px) 540px, 100vw" />
       </Reveal>
       <Reveal delay={150}>
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--v-muted)]">Faites glisser la poignée</p>
-        {c ? (
+        {lieu ? (
           <p className="mt-5 flex items-center gap-2 text-sm font-medium text-[var(--v-muted)]">
-            <MapPin className="h-4 w-4 text-[var(--g)]" aria-hidden /> {c.lieu}
+            <MapPin className="h-4 w-4 text-[var(--g)]" aria-hidden /> {lieu}
           </p>
         ) : null}
         <h3 className="mt-3 text-[1.9rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.4rem]">{fr(titre)}</h3>
         {texte ? <p className="mt-4 text-lg leading-relaxed text-[var(--v-muted)]">{fr(texte)}</p> : null}
-        {c?.chiffres.length ? (
+        {chiffres.length ? (
           <div className="mt-6 flex flex-wrap gap-2">
-            {c.chiffres.map((x) => (
+            {chiffres.map((x) => (
               <span key={x} className="rounded-full bg-[var(--g-soft)] px-3.5 py-1.5 text-sm font-semibold text-[var(--g)]">
                 {x}
               </span>
@@ -344,7 +350,7 @@ export function ChantierProof({
 /* Autres secteurs                                                     */
 /* ------------------------------------------------------------------ */
 
-export function OtherSectors({ current }: { current: string }) {
+export function OtherSectors({ current, titre = "Nous accompagnons aussi" }: { current: string; titre?: string }) {
   const autres = secteurs.filter((s) => s.href !== current);
   return (
     <section className="border-t border-[var(--v-line)] pt-20 sm:pt-28">
@@ -355,7 +361,7 @@ export function OtherSectors({ current }: { current: string }) {
               <Kicker>Autres secteurs</Kicker>
             </Reveal>
             <Reveal delay={80}>
-              <h2 className="mt-5 text-[1.9rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.4rem]">Nous accompagnons aussi</h2>
+              <h2 className="mt-5 text-[1.9rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:text-[2.4rem]">{titre}</h2>
             </Reveal>
           </div>
           <ul className="grid border-t border-[var(--v-line)] sm:grid-cols-2 sm:gap-x-10">
