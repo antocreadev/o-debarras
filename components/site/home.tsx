@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, HandHeart, Instagram, MapPin, Phone, Recycle, Truck } from "lucide-react";
 import { getSiteData } from "@/lib/v/data";
-import { audiences, engagement, instagramPosts, steps } from "@/lib/v/content";
+import { audiences, engagement, steps } from "@/lib/v/content";
+import { VideoLink, VideosReseaux } from "./social";
 import { ZonesMap } from "@/components/v/zones-map";
 import { BeforeAfter } from "./before-after";
 import { Counter } from "./counter";
@@ -48,7 +49,7 @@ export async function HomeHero() {
         </div>
         <div className="fade-up mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/75" style={{ ["--d" as string]: "1050ms" }}>
           <a href={site.googleReviews} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 hover:text-white">
-            <Stars /> <span><strong className="text-white">5,0</strong> · {site.avisTotal} avis Google</span>
+            <Stars /> <span><strong className="text-white">{site.avisNote}</strong> · {site.avisTotal} avis Google</span>
           </a>
           <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden />
           <span className="flex items-center gap-2">
@@ -128,11 +129,7 @@ export async function HomeRealisations() {
               ))}
             </ul>
           ) : null}
-          {une.instagram ? (
-            <a href={une.instagram} target="_blank" rel="noopener noreferrer" className="arrow-link mt-7 inline-flex items-center gap-2 font-semibold text-[var(--g)]">
-              <Instagram className="h-4 w-4" aria-hidden /> Voir la vidéo du chantier <ArrowRight className="h-4 w-4" aria-hidden />
-            </a>
-          ) : null}
+          <VideoLink facebook={une.facebook} instagram={une.instagram} />
         </Reveal>
       </div>
 
@@ -236,33 +233,45 @@ export async function HomeProcess() {
 /* ------------------------------------------------------------------ */
 
 export async function HomeReviews() {
-  const { avis, avisTotal, googleReviews, accueil: a } = await getSiteData();
+  const { avis, avisTotal, avisNote, googleReviews, accueil: a } = await getSiteData();
   const longs = avis.filter((r) => r.description.length > 40);
   const moitie = Math.ceil(longs.length / 2);
   const rangees = [longs.slice(0, moitie), longs.slice(moitie)].filter((r) => r.length);
-  const Carte = ({ r }: { r: (typeof avis)[number] }) => (
-    <figure className="flex w-[19rem] shrink-0 flex-col rounded-[18px] border border-[var(--v-line)] bg-[var(--card)] p-6 sm:w-[23rem]">
-      <Stars />
+  // chaque avis ouvre la fiche Google, où se trouvent tous les avis
+  const Carte = ({ r, cache }: { r: (typeof avis)[number]; cache?: boolean }) => (
+    <a
+      href={googleReviews}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={cache ? -1 : undefined}
+      className="group flex h-full w-[19rem] shrink-0 flex-col rounded-[18px] border border-[var(--v-line)] bg-[var(--card)] p-6 transition-colors hover:border-[var(--g)]/45 sm:w-[23rem]"
+    >
+      <span className="flex items-center justify-between">
+        <Stars />
+        <GoogleG className="h-4 w-4 opacity-60 transition-opacity group-hover:opacity-100" />
+      </span>
       <blockquote className="mt-4 line-clamp-5 flex-1 leading-relaxed text-[var(--v-ink)]/90">« {r.description} »</blockquote>
-      <figcaption className="mt-5 flex items-center justify-between gap-3 text-sm">
+      <span className="mt-5 flex items-center justify-between gap-3 text-sm">
         <span className="font-semibold">{r.name}</span>
         <span className="text-[var(--v-muted)]">{r.date}</span>
-      </figcaption>
-    </figure>
+      </span>
+    </a>
   );
   return (
     <section id="avis" className="scroll-mt-24 overflow-hidden bg-[var(--v-alt)] py-20 sm:py-28 lg:py-32">
       <div className="v-wrap flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading index="04" kicker="Témoignages" title={a.avisTitre && a.avisTitre !== "Avis Google" ? a.avisTitre : "Ce que disent nos clients"} text={a.avisTexte} />
-        <Reveal delay={150} className="flex items-center gap-5">
-          <p className="num display text-[4.5rem] text-[var(--g)] sm:text-[6rem]">5,0</p>
-          <div>
-            <Stars className="h-5 w-5" />
-            <p className="mt-2 text-[var(--v-muted)]">{avisTotal} avis Google</p>
-            <a href={googleReviews} target="_blank" rel="noopener noreferrer" className="arrow-link mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--g)]">
-              Tous les avis <ArrowUpRight className="h-4 w-4" aria-hidden />
-            </a>
-          </div>
+        <Reveal delay={150}>
+          <a href={googleReviews} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-5">
+            <span className="num display text-[4.5rem] text-[var(--g)] sm:text-[6rem]">{avisNote}</span>
+            <span>
+              <Stars className="h-5 w-5" />
+              <span className="mt-2 block text-[var(--v-muted)]">{avisTotal} avis sur Google</span>
+              <span className="arrow-link mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--g)] group-hover:text-[#ebc06a]">
+                Voir tous les avis <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </span>
+            </span>
+          </a>
         </Reveal>
       </div>
       <div className="mt-14 space-y-5">
@@ -271,14 +280,31 @@ export async function HomeReviews() {
             <div className="marquee-track">
               {[...rangee, ...rangee].map((r, i) => (
                 <div key={i} aria-hidden={i >= rangee.length ? true : undefined}>
-                  <Carte r={r} />
+                  <Carte r={r} cache={i >= rangee.length} />
                 </div>
               ))}
             </div>
           </div>
         ))}
       </div>
+      <Reveal className="v-wrap mt-12 flex justify-center">
+        <Button href={googleReviews} variant="outline">
+          <GoogleG className="h-4 w-4" /> Lire les {avisTotal} avis sur Google
+        </Button>
+      </Reveal>
     </section>
+  );
+}
+
+/** « G » de Google, en couleurs */
+function GoogleG({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden>
+      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
+      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    </svg>
   );
 }
 
@@ -394,36 +420,5 @@ export async function HomeZones() {
 /* ------------------------------------------------------------------ */
 
 export async function HomeSocial() {
-  const site = await getSiteData();
-  return (
-    <Section tone="alt">
-      <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-        <SectionHeading index="08" kicker="@odebarras" title="Nos chantiers, au quotidien" text="Chaque semaine, nos interventions en vidéo sur Instagram et Facebook." />
-        <Reveal delay={150} className="flex shrink-0 gap-3">
-          <Button href={site.instagram} variant="outline">
-            <Instagram className="h-4 w-4" aria-hidden /> Instagram
-          </Button>
-          {site.facebook ? (
-            <Button href={site.facebook} variant="outline">
-              Facebook
-            </Button>
-          ) : null}
-        </Reveal>
-      </div>
-      <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-        {instagramPosts.map((p, i) => (
-          <Reveal as="li" key={p.id} delay={(i % 4) * 80}>
-            <a href={p.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[4/5] overflow-hidden rounded-[16px]">
-              <Image src={p.image} alt={p.label} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.07]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-sm font-semibold text-white">
-                {p.label}
-                <Instagram className="h-4 w-4 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden />
-              </span>
-            </a>
-          </Reveal>
-        ))}
-      </ul>
-    </Section>
-  );
+  return <VideosReseaux index="08" />;
 }

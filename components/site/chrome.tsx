@@ -99,8 +99,8 @@ export async function SiteFooter() {
           </ul>
           <div className="mt-6 flex gap-2">
             {[
-              { href: site.instagram, label: "Instagram", icon: Instagram },
               { href: site.facebook, label: "Facebook", icon: Facebook },
+              { href: site.instagram, label: "Instagram", icon: Instagram },
             ]
               .filter((s) => s.href)
               .map((s) => (

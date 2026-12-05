@@ -1,3 +1,4 @@
+import { VideoLink } from "../social";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Instagram, MapPin } from "lucide-react";
@@ -206,11 +207,7 @@ export function ChantierRow({
             ))}
           </ul>
         ) : null}
-        {c.instagram ? (
-          <a href={c.instagram} target="_blank" rel="noopener noreferrer" className="arrow-link mt-7 inline-flex items-center gap-2 font-semibold text-[var(--g)] hover:text-[#ebc06a]">
-            <Instagram className="h-4 w-4" aria-hidden /> Voir la vidéo du chantier <ArrowRight className="h-4 w-4" aria-hidden />
-          </a>
-        ) : null}
+        <VideoLink facebook={c.facebook} instagram={c.instagram} />
       </Reveal>
     </article>
   );

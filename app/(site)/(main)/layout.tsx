@@ -18,7 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-[var(--g)] focus:px-4 focus:py-2 focus:text-[#121a14]">
         Aller au contenu
       </a>
-      <SiteHeader phone={site.phone} phoneHref={site.phoneHref} />
+      <SiteHeader phone={site.phone} phoneHref={site.phoneHref} facebook={site.facebook} instagram={site.instagram} />
       <main id="contenu">{children}</main>
       <SiteFooter />
       <MobileCallBar />

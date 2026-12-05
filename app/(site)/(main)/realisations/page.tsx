@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Instagram, MapPin, Phone } from "lucide-react";
 import { getSiteData } from "@/lib/v/data";
-import { instagramPosts } from "@/lib/v/content";
+import { VideosReseaux } from "@/components/site/social";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import {
   generateBreadcrumbSchema,
@@ -66,8 +66,8 @@ export const revalidate = 300;
 export default async function RealisationsPage() {
   const site = await getSiteData();
   const chantiers = site.realisations.filter((c) => c.avant && c.apres);
-  const une = chantiers.filter((c) => c.chiffres.length || c.instagram);
-  const autres = chantiers.filter((c) => !(c.chiffres.length || c.instagram));
+  const une = chantiers.filter((c) => c.chiffres.length || c.instagram || c.facebook);
+  const autres = chantiers.filter((c) => !(c.chiffres.length || c.instagram || c.facebook));
   const tonInsta = une.length && autres.length ? "base" : "alt";
   let k = 0;
   const n = () => String(++k).padStart(2, "0");
@@ -99,7 +99,7 @@ export default async function RealisationsPage() {
           <HeroFacts
             items={[
               { value: String(chantiers.length), label: "chantiers en avant / après", href: "#chantiers" },
-              { value: "5,0", label: `${site.avisTotal} avis Google` },
+              { value: site.avisNote, label: `${site.avisTotal} avis Google` },
             ]}
           />
         }
@@ -161,36 +161,7 @@ export default async function RealisationsPage() {
         </Section>
       ) : null}
 
-      {/* Instagram */}
-      <Section tone={tonInsta}>
-        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-          <SectionHeading index={n()} kicker="@odebarras" title="Nos chantiers, en vidéo" text="Chaque semaine, nos interventions en vidéo sur Instagram et Facebook." />
-          <Reveal delay={150} className="flex shrink-0 gap-3">
-            <Button href={site.instagram} variant="outline">
-              <Instagram className="h-4 w-4" aria-hidden /> Instagram
-            </Button>
-            {site.facebook ? (
-              <Button href={site.facebook} variant="outline">
-                Facebook
-              </Button>
-            ) : null}
-          </Reveal>
-        </div>
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {instagramPosts.map((p, i) => (
-            <Reveal as="li" key={p.id} delay={(i % 4) * 80}>
-              <a href={p.href} target="_blank" rel="noopener noreferrer" className="group relative block aspect-[4/5] overflow-hidden rounded-[16px]">
-                <Image src={p.image} alt={p.label} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]" />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-sm font-semibold text-white">
-                  {p.label}
-                  <Instagram className="h-4 w-4 shrink-0 opacity-70 transition-opacity group-hover:opacity-100" aria-hidden />
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
+      <VideosReseaux index={n()} tone={tonInsta} />
 
       <CtaBand />
     </>

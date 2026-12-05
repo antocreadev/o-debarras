@@ -131,7 +131,10 @@ export const Chantiers: CollectionConfig = {
       { name: "avant", label: "Photo avant", type: "upload", relationTo: "medias", required: true },
       { name: "apres", label: "Photo après", type: "upload", relationTo: "medias", required: true },
     ] },
-    { name: "instagram", label: "Lien de la vidéo Instagram (facultatif)", type: "text" },
+    { type: "row", fields: [
+      { name: "facebook", label: "Lien de la vidéo Facebook (facultatif)", type: "text", admin: { description: "C'est ce lien que le bouton « Voir la vidéo » ouvre en priorité. Sur Facebook : « Partager » puis « Copier le lien »." } },
+      { name: "instagram", label: "Lien de la vidéo Instagram (facultatif)", type: "text" },
+    ] },
     { type: "row", fields: [
       { name: "afficher", label: "Visible sur le site", type: "checkbox", defaultValue: true },
       { name: "accueil", label: "Mettre en avant sur la page d'accueil", type: "checkbox", defaultValue: false },
@@ -149,7 +152,7 @@ export const Avis: CollectionConfig = {
     group: "Mon activité",
     useAsTitle: "auteur",
     defaultColumns: ["auteur", "note", "source", "afficher"],
-    description: "Quand vous recevez un nouvel avis (Google, PagesJaunes, Facebook…), recopiez-le ici : il apparaît dans le carrousel « Avis » de la page d'accueil.",
+    description: "Quand vous recevez un nouvel avis (Google, PagesJaunes, Facebook…), recopiez-le ici : il apparaît dans le carrousel « Avis » de la page d'accueil. Pensez aussi à mettre à jour le nombre d'avis dans « Coordonnées ».",
     preview: () => "/#avis",
   },
   fields: [
@@ -160,7 +163,7 @@ export const Avis: CollectionConfig = {
     ] },
     { name: "texte", label: "Avis", type: "textarea", required: true },
     { type: "row", fields: [
-      { name: "quand", label: "Date (texte libre)", type: "text", admin: { placeholder: "il y a 3 mois" } },
+      { name: "quand", label: "Date (texte libre)", type: "text", admin: { placeholder: "décembre 2026", description: "Écrivez le mois plutôt que « il y a 3 mois », qui vieillirait mal." } },
       {
         name: "source",
         label: "Source",

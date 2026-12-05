@@ -153,6 +153,10 @@ export interface Chantier {
     | null;
   avant: number | Media;
   apres: number | Media;
+  /**
+   * C'est ce lien que le bouton « Voir la vidéo » ouvre en priorité. Sur Facebook : « Partager » puis « Copier le lien ».
+   */
+  facebook?: string | null;
   instagram?: string | null;
   afficher?: boolean | null;
   accueil?: boolean | null;
@@ -198,7 +202,7 @@ export interface Media {
   };
 }
 /**
- * Quand vous recevez un nouvel avis (Google, PagesJaunes, Facebook…), recopiez-le ici : il apparaît dans le carrousel « Avis » de la page d'accueil.
+ * Quand vous recevez un nouvel avis (Google, PagesJaunes, Facebook…), recopiez-le ici : il apparaît dans le carrousel « Avis » de la page d'accueil. Pensez aussi à mettre à jour le nombre d'avis dans « Coordonnées ».
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "avis".
@@ -208,6 +212,9 @@ export interface Avi {
   auteur: string;
   note: number;
   texte: string;
+  /**
+   * Écrivez le mois plutôt que « il y a 3 mois », qui vieillirait mal.
+   */
   quand?: string | null;
   source?: ('google' | 'pagesjaunes' | 'facebook' | 'autre') | null;
   afficher?: boolean | null;
@@ -404,6 +411,7 @@ export interface ChantiersSelect<T extends boolean = true> {
       };
   avant?: T;
   apres?: T;
+  facebook?: T;
   instagram?: T;
   afficher?: T;
   accueil?: T;
@@ -616,6 +624,24 @@ export interface Accueil {
   avisTexte?: string | null;
   zonesTitre?: string | null;
   zonesTexte?: string | null;
+  reseauxTitre?: string | null;
+  reseauxTexte?: string | null;
+  /**
+   * Vos vidéos s'affichent en premier, dans cet ordre, puis la sélection actuelle complète jusqu'à 8. Glissez pour changer l'ordre.
+   */
+  reseauxVideos?:
+    | {
+        titre: string;
+        /**
+         * Sur Facebook : « Partager » puis « Copier le lien ».
+         */
+        facebook: string;
+        instagram?: string | null;
+        vignette: number | Media;
+        vues?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   ctaTitre?: string | null;
   ctaTexte?: string | null;
   piedTexte?: string | null;
@@ -634,6 +660,9 @@ export interface Info {
   email: string;
   ville?: string | null;
   accroche?: string | null;
+  /**
+   * Dans un libellé comme « 52 avis Google », le nombre se met à jour tout seul avec le nombre d'avis indiqué plus bas.
+   */
   chiffres?:
     | {
         valeur: string;
@@ -643,7 +672,15 @@ export interface Info {
     | null;
   instagram?: string | null;
   facebook?: string | null;
+  /**
+   * Ouvert quand on touche les avis sur le site.
+   */
   avisGoogle?: string | null;
+  /**
+   * Affiché partout sur le site (« 52 avis Google »). À mettre à jour de temps en temps.
+   */
+  avisNombre?: number | null;
+  avisNote?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -687,6 +724,18 @@ export interface AccueilSelect<T extends boolean = true> {
   avisTexte?: T;
   zonesTitre?: T;
   zonesTexte?: T;
+  reseauxTitre?: T;
+  reseauxTexte?: T;
+  reseauxVideos?:
+    | T
+    | {
+        titre?: T;
+        facebook?: T;
+        instagram?: T;
+        vignette?: T;
+        vues?: T;
+        id?: T;
+      };
   ctaTitre?: T;
   ctaTexte?: T;
   piedTexte?: T;
@@ -713,6 +762,8 @@ export interface InfosSelect<T extends boolean = true> {
   instagram?: T;
   facebook?: T;
   avisGoogle?: T;
+  avisNombre?: T;
+  avisNote?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -11,7 +11,8 @@ import { communes as communesStatiques } from "@/lib/v/communes";
 import * as statique from "@/lib/v/content";
 
 export type ServiceData = { slug: string; title: string; href: string; text: string; items: string[]; avant: string; apres: string };
-export type ChantierData = { slug: string; lieu: string; titre: string; texte: string; chiffres: string[]; avant: string; apres: string; instagram?: string };
+export type ChantierData = { slug: string; lieu: string; titre: string; texte: string; chiffres: string[]; avant: string; apres: string; instagram?: string; facebook?: string };
+export type VideoReseau = { label: string; facebook: string; instagram?: string; image: string; vues?: string };
 export type AvisData = { name: string; description: string; date: string; rating: number };
 export type ZoneData = { slug: string; name: string; corse: string; cities: { slug: string; name: string; lat?: number | null; lon?: number | null }[] };
 export type AccueilData = {
@@ -23,6 +24,7 @@ export type AccueilData = {
   realisationsTitre: string; realisationsTexte: string; realisationsEncadreTitre: string; realisationsEncadre: string;
   publicsTitre: string; publicsTexte: string; publics: { titre: string; texte?: string | null }[];
   avisTitre: string; avisTexte: string; zonesTitre: string; zonesTexte: string;
+  reseauxTitre: string; reseauxTexte: string;
   ctaTitre: string; ctaTexte: string; piedTexte: string;
 };
 export type SiteData = {
@@ -37,7 +39,12 @@ export type SiteData = {
   services: ServiceData[];
   chantiers: ChantierData[];
   avis: AvisData[];
+  /** nombre d'avis sur la fiche Google */
   avisTotal: number;
+  /** note Google, « 5,0 » */
+  avisNote: string;
+  /** vidéos mises en avant (Facebook en premier) */
+  videos: VideoReseau[];
   zones: ZoneData[];
   /** toutes les réalisations visibles (page Réalisations) */
   realisations: ChantierData[];
@@ -60,6 +67,8 @@ function donneesStatiques(): SiteData {
     chantiers: statique.chantiers,
     avis: statique.reviews.map((r) => ({ name: r.name, description: r.description, date: r.date, rating: r.rating })),
     avisTotal: googleReviews.length,
+    avisNote: "5,0",
+    videos: statique.videosReseaux,
     realisations: statique.chantiers,
     accueil: {},
     zones: corsicaRegions.map((r) => ({
@@ -97,17 +106,24 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
       avant: url(c.avant as Media),
       apres: url(c.apres as Media),
       instagram: c.instagram ?? undefined,
+      facebook: (c as { facebook?: string | null }).facebook ?? undefined,
     });
-    const a = accueilDoc as unknown as Record<string, unknown> & { heroPhoto?: Media; heroVideos?: Media[] | null; heroVideosMobile?: Media[] | null; etapes?: { titre: string; texte: string }[]; publics?: { titre: string; texte?: string | null }[] };
+    const a = accueilDoc as unknown as Record<string, unknown> & { reseauxVideos?: { titre: string; facebook: string; instagram?: string | null; vignette?: Media; vues?: string | null }[] | null; heroPhoto?: Media; heroVideos?: Media[] | null; heroVideosMobile?: Media[] | null; etapes?: { titre: string; texte: string }[]; publics?: { titre: string; texte?: string | null }[] };
     const videos = (l?: Media[] | null) => {
       const urls = (l ?? []).map((m) => url(m)).filter(Boolean);
       return urls.length ? urls : undefined;
     };
     const accueil: Partial<AccueilData> = Object.fromEntries(
-      Object.entries({ ...a, heroPhoto: url(a.heroPhoto) || undefined, heroVideos: videos(a.heroVideos), heroVideosMobile: videos(a.heroVideosMobile) }).filter(([k, v]) => v !== null && v !== undefined && v !== "" && !["id", "updatedAt", "createdAt", "globalType"].includes(k)),
+      Object.entries({ ...a, heroPhoto: url(a.heroPhoto) || undefined, heroVideos: videos(a.heroVideos), heroVideosMobile: videos(a.heroVideosMobile) }).filter(([k, v]) => v !== null && v !== undefined && v !== "" && !["id", "updatedAt", "createdAt", "globalType", "reseauxVideos"].includes(k)),
     ) as Partial<AccueilData>;
     const phone = (infos as { telephone?: string }).telephone || repli.phone;
-    const i = infos as unknown as Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[] };
+    const i = infos as unknown as Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[]; avisNombre?: number | null; avisNote?: string | null };
+    const avisTotal = i.avisNombre || avis.totalDocs || repli.avisTotal;
+    // vidéos saisies dans l'admin d'abord, complétées par la sélection de base (sans doublon) jusqu'à 8
+    const perso: VideoReseau[] = (a.reseauxVideos ?? [])
+      .map((v) => ({ label: v.titre, facebook: v.facebook, instagram: v.instagram || undefined, image: url(v.vignette), vues: v.vues || undefined }))
+      .filter((v) => v.facebook && v.image);
+    const listeVideos = [...perso, ...repli.videos.filter((v) => !perso.some((p) => p.facebook === v.facebook))].slice(0, 8);
     return {
       phone,
       phoneHref: telHref(phone),
@@ -116,7 +132,11 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
       instagram: (i.instagram as string) || repli.instagram,
       facebook: (i.facebook as string) || repli.facebook,
       googleReviews: (i.avisGoogle as string) || repli.googleReviews,
-      proofs: i.chiffres?.length ? i.chiffres.map((c) => ({ value: c.valeur, label: c.libelle })) : repli.proofs,
+      proofs: (i.chiffres?.length ? i.chiffres.map((c) => ({ value: c.valeur, label: c.libelle })) : repli.proofs).map((p) => ({
+        ...p,
+        // « 23 avis Google » suit tout seul le nombre d'avis
+        label: p.label.replace(/^\d+(?=\s+avis)/, String(avisTotal)),
+      })),
       services: services.docs.length
         ? services.docs.map((s) => ({
             slug: String(s.id),
@@ -134,7 +154,9 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
       avis: avis.docs.length
         ? avis.docs.map((a) => ({ name: a.auteur, description: a.texte, date: a.quand ?? "", rating: a.note }))
         : repli.avis,
-      avisTotal: avis.totalDocs || repli.avisTotal,
+      avisTotal,
+      avisNote: i.avisNote || repli.avisNote,
+      videos: listeVideos,
       zones: zones.docs.length
         ? zones.docs.map((z) => ({
             slug: z.slug,

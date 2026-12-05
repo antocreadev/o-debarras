@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Facebook, Instagram, Menu, Phone, X } from "lucide-react";
 import { nav } from "@/lib/site/nav";
 
 /** En-tête : transparent sur l'ouverture (vidéo ou photo), puis fond nuit flouté au défilement. */
-export function SiteHeader({ phone, phoneHref }: { phone: string; phoneHref: string }) {
+export function SiteHeader({ phone, phoneHref, facebook, instagram }: { phone: string; phoneHref: string; facebook?: string; instagram?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -155,6 +155,18 @@ export function SiteHeader({ phone, phoneHref }: { phone: string; phoneHref: str
           <a href={phoneHref} className="mt-8 flex h-14 items-center justify-center gap-2 rounded-[12px] bg-[var(--g)] text-lg font-semibold text-[#121a14]">
             <Phone className="h-5 w-5" aria-hidden /> Appeler le <span className="num">{phone}</span>
           </a>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            {[
+              { href: facebook, label: "Facebook", Icone: Facebook },
+              { href: instagram, label: "Instagram", Icone: Instagram },
+            ]
+              .filter((r) => r.href)
+              .map(({ href, label, Icone }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center gap-2 rounded-[12px] border border-white/15 font-semibold text-white/85">
+                  <Icone className="h-4 w-4" aria-hidden /> {label}
+                </a>
+              ))}
+          </div>
         </nav>
       </div>
     </header>

@@ -12,7 +12,7 @@ export const contact = {
   city: "Bastia",
   instagram: "https://www.instagram.com/odebarras/",
   facebook: "https://www.facebook.com/people/%C3%B2-d%C3%A9barras/61580426932164/",
-  googleReviews: "https://share.google/9YV6aX2d34jUUCAcZ",
+  googleReviews: "https://www.google.com/maps?cid=1600218853718665676",
 };
 
 export const nav = [
@@ -24,7 +24,7 @@ export const nav = [
 ];
 
 export const proofs = [
-  { value: "5/5", label: "23 avis Google" },
+  { value: "5/5", label: `${googleReviews.length} avis Google` },
   { value: "24 h", label: "devis gratuit" },
   { value: "2B · 2A", label: "toute la Corse" },
   { value: "2020", label: "à votre service depuis" },
@@ -85,9 +85,11 @@ export type Chantier = {
   avant: string;
   apres: string;
   instagram: string;
+  facebook?: string;
 };
 
 const ig = (id: string) => `https://www.instagram.com/odebarras/reel/${id}/`;
+const fb = (id: string) => `https://www.facebook.com/reel/${id}/`;
 
 export const chantiers: Chantier[] = [
   {
@@ -100,6 +102,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/ajaccio-napoleon-avant.webp",
     apres: "/v/ajaccio-napoleon-apres.webp",
     instagram: ig("DfRbzEhqyJW"),
+    facebook: fb("1161314373519855"),
   },
   {
     slug: "borgo",
@@ -111,6 +114,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/borgo-avant.webp",
     apres: "/v/borgo-apres.webp",
     instagram: ig("DWraJJlChG8"),
+    facebook: fb("1847424626642613"),
   },
   {
     slug: "pietranera",
@@ -122,6 +126,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/pietranera-avant.webp",
     apres: "/v/pietranera-apres.webp",
     instagram: ig("DeEygVPIJXg"),
+    facebook: fb("2003348106956655"),
   },
   {
     slug: "meria",
@@ -133,6 +138,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/meria-avant.webp",
     apres: "/v/meria-apres.webp",
     instagram: ig("DbpauTmKIvb"),
+    facebook: fb("1797910308140061"),
   },
   {
     slug: "palombaggia",
@@ -144,6 +150,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/palombaggia-avant.webp",
     apres: "/v/palombaggia-apres.webp",
     instagram: ig("DbVik6rqAgx"),
+    facebook: fb("2233577320724870"),
   },
   {
     slug: "bastia",
@@ -155,6 +162,7 @@ export const chantiers: Chantier[] = [
     avant: "/v/bastia-saint-nicolas-avant.webp",
     apres: "/v/bastia-saint-nicolas-apres.webp",
     instagram: ig("DZLAcLSqJkW"),
+    facebook: fb("971575285683218"),
   },
 ];
 
@@ -218,13 +226,20 @@ export const interventions = [
   { name: "Moriani", lon: 9.5339, lat: 42.3898 },
 ];
 
-export const instagramPosts = [
-  { id: "DfRbzEhqyJW", label: "Ajaccio, 80 ans d'accumulation" },
-  { id: "DbpauTmKIvb", label: "Meria, Cap Corse" },
-  { id: "DWraJJlChG8", label: "Borgo, 19 camions" },
-  { id: "DeEygVPIJXg", label: "Pietranera, 12 fourgons" },
-  { id: "DbVik6rqAgx", label: "Palombaggia" },
-  { id: "DZLAcLSqJkW", label: "Bastia, place Saint-Nicolas" },
-  { id: "Dd4d3_QqNjK", label: "Adamu, Cap Corse" },
-  { id: "DMFFVsPI3jG", label: "Murato" },
-].map((p) => ({ ...p, image: `/v/ig-${p.id}.webp`, href: `https://www.instagram.com/odebarras/reel/${p.id}/` }));
+/**
+ * Vidéos mises en avant (repli si l'admin n'en contient pas).
+ * Vues Facebook relevées le 5 décembre 2026 ; elles ne font qu'augmenter.
+ */
+export const videosReseaux: { label: string; facebook: string; instagram?: string; image: string; vues?: string }[] = [
+  { label: "Ajaccio, 80 ans d'accumulation", facebook: fb("1161314373519855"), instagram: ig("DfRbzEhqyJW"), image: "/v/ig-DfRbzEhqyJW.webp", vues: "32 K" },
+  { label: "Campile, un grenier plein", facebook: fb("1583323486508111"), image: "/v/fb-1583323486508111.webp", vues: "9,3 K" },
+  { label: "Bastia, dans la citadelle", facebook: fb("978443461790378"), image: "/v/fb-978443461790378.webp", vues: "6,4 K" },
+  { label: "Meria, Cap Corse", facebook: fb("1797910308140061"), instagram: ig("DbpauTmKIvb"), image: "/v/ig-DbpauTmKIvb.webp", vues: "511" },
+  { label: "Bastia, place Saint-Nicolas", facebook: fb("971575285683218"), instagram: ig("DZLAcLSqJkW"), image: "/v/ig-DZLAcLSqJkW.webp", vues: "472" },
+  { label: "Murato", facebook: fb("1510861447179368"), instagram: ig("DMFFVsPI3jG"), image: "/v/ig-DMFFVsPI3jG.webp", vues: "468" },
+  { label: "Palombaggia", facebook: fb("2233577320724870"), instagram: ig("DbVik6rqAgx"), image: "/v/ig-DbVik6rqAgx.webp", vues: "374" },
+  { label: "Pietranera, 12 fourgons", facebook: fb("2003348106956655"), instagram: ig("DeEygVPIJXg"), image: "/v/ig-DeEygVPIJXg.webp", vues: "352" },
+];
+
+/** ancien nom, gardé pour les versions /v1 à /v5 */
+export const instagramPosts = videosReseaux.filter((v) => v.instagram).map((v) => ({ id: v.instagram!.split("/").at(-2)!, label: v.label, image: v.image, href: v.instagram! }));

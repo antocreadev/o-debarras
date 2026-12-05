@@ -29,6 +29,7 @@ export const Infos: GlobalConfig = {
       name: "chiffres",
       label: "Chiffres clés (bandeau sous l'ouverture)",
       type: "array",
+      admin: { description: "Dans un libellé comme « 52 avis Google », le nombre se met à jour tout seul avec le nombre d'avis indiqué plus bas." },
       maxRows: 4,
       labels: { singular: "Chiffre", plural: "Chiffres" },
       fields: [
@@ -41,7 +42,11 @@ export const Infos: GlobalConfig = {
     { type: "row", fields: [
       { name: "instagram", label: "Lien Instagram", type: "text", defaultValue: "https://www.instagram.com/odebarras/" },
       { name: "facebook", label: "Lien Facebook", type: "text" },
-      { name: "avisGoogle", label: "Lien vers les avis Google", type: "text" },
+      { name: "avisGoogle", label: "Lien vers la fiche Google", type: "text", admin: { description: "Ouvert quand on touche les avis sur le site." } },
+    ] },
+    { type: "row", fields: [
+      { name: "avisNombre", label: "Nombre d'avis sur Google", type: "number", min: 0, defaultValue: 52, admin: { description: "Affiché partout sur le site (« 52 avis Google »). À mettre à jour de temps en temps." } },
+      { name: "avisNote", label: "Note Google", type: "text", defaultValue: "5,0", admin: { placeholder: "5,0" } },
     ] },
   ],
 };

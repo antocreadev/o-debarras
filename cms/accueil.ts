@@ -160,7 +160,34 @@ export const Accueil: GlobalConfig = {
           ],
         },
         {
-          label: "8. Bas de page",
+          label: "8. Réseaux sociaux",
+          fields: [
+            aide("/admin/aide/reseaux.webp", "Les vidéos de chantiers en bas de la page d'accueil et de la page Réalisations. Un clic ouvre la vidéo sur Facebook.", "/#reseaux"),
+            { name: "reseauxTitre", label: "Titre", type: "text", defaultValue: "Nos chantiers en vidéo" },
+            { name: "reseauxTexte", label: "Phrase sous le titre", type: "textarea", defaultValue: "Plus de 60 000 vues sur Facebook. Chaque semaine, une nouvelle intervention filmée, partout en Corse." },
+            {
+              name: "reseauxVideos",
+              label: "Vidéos mises en avant",
+              type: "array",
+              maxRows: 8,
+              labels: { singular: "Vidéo", plural: "Vidéos" },
+              admin: { description: "Vos vidéos s'affichent en premier, dans cet ordre, puis la sélection actuelle complète jusqu'à 8. Glissez pour changer l'ordre." },
+              fields: [
+                { name: "titre", label: "Légende courte", type: "text", required: true, admin: { placeholder: "Ajaccio, 80 ans d'accumulation" } },
+                { type: "row", fields: [
+                  { name: "facebook", label: "Lien de la vidéo Facebook", type: "text", required: true, admin: { description: "Sur Facebook : « Partager » puis « Copier le lien »." } },
+                  { name: "instagram", label: "Lien Instagram (facultatif)", type: "text" },
+                ] },
+                { type: "row", fields: [
+                  { name: "vignette", label: "Image de la vidéo", type: "upload", relationTo: "medias", required: true, filterOptions: { mimeType: { contains: "image" } } },
+                  { name: "vues", label: "Nombre de vues (facultatif)", type: "text", admin: { placeholder: "32 K" } },
+                ] },
+              ],
+            },
+          ],
+        },
+        {
+          label: "9. Bas de page",
           fields: [
             aide("/admin/aide/cta.webp", "Le grand encadré « Besoin d'un débarras ? » en bas de toutes les pages, et la présentation du pied de page."),
             { name: "ctaTitre", label: "Titre", type: "text", defaultValue: "Besoin d'un débarras ?" },
