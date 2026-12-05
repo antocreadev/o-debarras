@@ -43,7 +43,7 @@ export function SiteHeader({ phone, phoneHref, facebook, instagram }: { phone: s
     >
       <div className="v-wrap flex h-[76px] items-center justify-between gap-6">
         <Link href="/" className="relative z-10 flex items-center gap-3" aria-label="Ò Débarras, accueil">
-          <Image src="/logo.svg" alt="" width={30} height={45} className="h-10 w-auto invert" priority />
+          <Image src="/logo.svg" alt="" width={29} height={48} className="h-12 w-auto invert" priority />
           <span className="text-[1.05rem] font-extrabold tracking-[0.02em] [font-stretch:115%]">Ò DÉBARRAS</span>
         </Link>
 

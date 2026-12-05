@@ -76,7 +76,7 @@ export async function SiteFooter() {
       <div className="v-wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-flex items-center gap-3" aria-label="Ò Débarras, accueil">
-            <Image src="/logo.svg" alt="" width={32} height={48} className="h-11 w-auto invert" />
+            <Image src="/logo.svg" alt="" width={34} height={56} className="h-14 w-auto invert" />
             <span className="text-xl font-extrabold [font-stretch:115%]">Ò DÉBARRAS</span>
           </Link>
           <p className="mt-5 max-w-xs leading-relaxed text-white/60">
