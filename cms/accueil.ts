@@ -50,7 +50,7 @@ export const Accueil: GlobalConfig = {
                 // l'ajout passe par le bouton ci-dessous, qui allège la vidéo avant l'envoi
                 allowCreate: false,
                 description:
-                  "Elles passent l'une après l'autre, puis recommencent. Glissez-les pour changer l'ordre, cliquez sur la croix pour en retirer une. Laissez vide pour garder la vidéo actuelle.",
+                  "Les vidéos actuellement sur le site. Elles passent l'une après l'autre, puis recommencent. Pour changer : cliquez sur la croix d'une vidéo pour la retirer, puis sur « Ajouter une vidéo » juste en dessous. Glissez-les pour changer l'ordre.",
                 components: { afterInput: [{ path: "/components/admin/ajout-video#AjoutVideo", clientProps: { champ: "heroVideos" } }] },
               },
             },
@@ -66,7 +66,7 @@ export const Accueil: GlobalConfig = {
                 // l'ajout passe par le bouton ci-dessous, qui allège la vidéo avant l'envoi
                 allowCreate: false,
                 description:
-                  "Des vidéos filmées à la verticale, montrées à la place des précédentes sur téléphone. Si vous n'en mettez pas, les téléphones affichent les vidéos ci-dessus, recadrées.",
+                  "Les vidéos montrées sur téléphone (filmées à la verticale). Si vous changez la vidéo ci-dessus, changez aussi celle-ci, ou retirez-la : les téléphones afficheront alors la vidéo ci-dessus, recadrée.",
                 components: { afterInput: [{ path: "/components/admin/ajout-video#AjoutVideo", clientProps: { champ: "heroVideosMobile", vertical: true } }] },
               },
             },
@@ -171,7 +171,7 @@ export const Accueil: GlobalConfig = {
               type: "array",
               maxRows: 8,
               labels: { singular: "Vidéo", plural: "Vidéos" },
-              admin: { description: "Vos vidéos s'affichent en premier, dans cet ordre, puis la sélection actuelle complète jusqu'à 8. Glissez pour changer l'ordre." },
+              admin: { initCollapsed: true, components: { RowLabel: "/components/admin/libelle-ligne#LibelleLigne" }, description: "Les vidéos actuellement sur le site, dans cet ordre (8 au maximum). Glissez pour changer l'ordre, retirez celles que vous ne voulez plus, ajoutez-en avec le bouton en bas de la liste." },
               fields: [
                 { name: "titre", label: "Légende courte", type: "text", required: true, admin: { placeholder: "Ajaccio, 80 ans d'accumulation" } },
                 { type: "row", fields: [

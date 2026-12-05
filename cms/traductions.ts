@@ -19,7 +19,7 @@ export const traductions = {
     fields: {
       addNew: "Ajouter",
       addNewLabel: "Ajouter : {{label}}",
-      chooseFromExisting: "Choisir parmi mes photos",
+      chooseFromExisting: "Choisir parmi mes photos et vidéos",
       chooseLabel: "Choisir : {{label}}",
       newLabel: "Nouveau : {{label}}",
       selectExistingLabel: "Choisir : {{label}}",

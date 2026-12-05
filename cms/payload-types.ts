@@ -152,7 +152,7 @@ export interface Page {
   bouton?: string | null;
   majLe?: string | null;
   /**
-   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+   * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
    */
   image?: (number | null) | Media;
   imageRepli?: string | null;
@@ -321,7 +321,7 @@ export interface Page {
             titre: string;
             texte?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             image?: (number | null) | Media;
             imageRepli?: string | null;
@@ -456,12 +456,12 @@ export interface Page {
           }
         | {
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             avant?: (number | null) | Media;
             avantRepli?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             apres?: (number | null) | Media;
             apresRepli?: string | null;
@@ -492,12 +492,12 @@ export interface Page {
                   titre: string;
                   paysage?: boolean | null;
                   /**
-                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
                    */
                   avant?: (number | null) | Media;
                   avantRepli?: string | null;
                   /**
-                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
                    */
                   apres?: (number | null) | Media;
                   apresRepli?: string | null;
@@ -536,7 +536,7 @@ export interface Page {
                   titre: string;
                   lien: string;
                   /**
-                   * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+                   * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
                    */
                   image?: (number | null) | Media;
                   imageRepli?: string | null;
@@ -617,7 +617,7 @@ export interface Page {
             titre: string;
             texte?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             image?: (number | null) | Media;
             imageRepli?: string | null;
@@ -678,7 +678,7 @@ export interface Page {
             surtitre?: string | null;
             citation: string;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             image?: (number | null) | Media;
             imageRepli?: string | null;
@@ -739,12 +739,12 @@ export interface Page {
             titre: string;
             texte?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             avant?: (number | null) | Media;
             avantRepli?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             apres?: (number | null) | Media;
             apresRepli?: string | null;
@@ -800,7 +800,7 @@ export interface Page {
             lienTexte1?: string | null;
             lien1?: string | null;
             /**
-             * Laissez vide pour garder la photo actuelle (montrée ci-dessous).
+             * Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre.
              */
             image2?: (number | null) | Media;
             image2Repli?: string | null;
@@ -1791,11 +1791,11 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Accueil {
   id: number;
   /**
-   * Elles passent l'une après l'autre, puis recommencent. Glissez-les pour changer l'ordre, cliquez sur la croix pour en retirer une. Laissez vide pour garder la vidéo actuelle.
+   * Les vidéos actuellement sur le site. Elles passent l'une après l'autre, puis recommencent. Pour changer : cliquez sur la croix d'une vidéo pour la retirer, puis sur « Ajouter une vidéo » juste en dessous. Glissez-les pour changer l'ordre.
    */
   heroVideos?: (number | Media)[] | null;
   /**
-   * Des vidéos filmées à la verticale, montrées à la place des précédentes sur téléphone. Si vous n'en mettez pas, les téléphones affichent les vidéos ci-dessus, recadrées.
+   * Les vidéos montrées sur téléphone (filmées à la verticale). Si vous changez la vidéo ci-dessus, changez aussi celle-ci, ou retirez-la : les téléphones afficheront alors la vidéo ci-dessus, recadrée.
    */
   heroVideosMobile?: (number | Media)[] | null;
   heroTitre: string;
@@ -1837,7 +1837,7 @@ export interface Accueil {
   reseauxTitre?: string | null;
   reseauxTexte?: string | null;
   /**
-   * Vos vidéos s'affichent en premier, dans cet ordre, puis la sélection actuelle complète jusqu'à 8. Glissez pour changer l'ordre.
+   * Les vidéos actuellement sur le site, dans cet ordre (8 au maximum). Glissez pour changer l'ordre, retirez celles que vous ne voulez plus, ajoutez-en avec le bouton en bas de la liste.
    */
   reseauxVideos?:
     | {

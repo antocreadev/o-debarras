@@ -31,7 +31,7 @@ function photo(name: string, label: string, opts: { alt?: boolean } = {}): Field
       type: "upload",
       relationTo: "medias",
       filterOptions: { mimeType: { contains: "image" } },
-      admin: { description: "Laissez vide pour garder la photo actuelle (montrée ci-dessous)." },
+      admin: { description: "Pour changer la photo : cliquez sur la croix pour la retirer, puis choisissez-en ou envoyez-en une autre." },
     },
     { name: `${name}Repli`, type: "text", admin: { hidden: true } },
     {

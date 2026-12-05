@@ -119,11 +119,11 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
     const phone = (infos as { telephone?: string }).telephone || repli.phone;
     const i = infos as unknown as Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[]; avisNombre?: number | null; avisNote?: string | null };
     const avisTotal = i.avisNombre || avis.totalDocs || repli.avisTotal;
-    // vidéos saisies dans l'admin d'abord, complétées par la sélection de base (sans doublon) jusqu'à 8
+    // les vidéos de l'admin, telles quelles ; la sélection de base ne sert que si la liste est vide
     const perso: VideoReseau[] = (a.reseauxVideos ?? [])
       .map((v) => ({ label: v.titre, facebook: v.facebook, instagram: v.instagram || undefined, image: url(v.vignette), vues: v.vues || undefined }))
       .filter((v) => v.facebook && v.image);
-    const listeVideos = [...perso, ...repli.videos.filter((v) => !perso.some((p) => p.facebook === v.facebook))].slice(0, 8);
+    const listeVideos = (perso.length ? perso : repli.videos).slice(0, 8);
     return {
       phone,
       phoneHref: telHref(phone),

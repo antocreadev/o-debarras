@@ -20,9 +20,9 @@ export function PhotoActuelle({ champ, path: chemin }: { champ: string; path?: s
     <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "-8px 0 24px", padding: 10, borderRadius: 10, background: "var(--theme-elevation-50)", border: "1px dashed var(--theme-elevation-200)" }}>
       <img src={repli} alt="" style={{ width: 96, height: 72, objectFit: "cover", borderRadius: 6, flexShrink: 0 }} />
       <p style={{ margin: 0, fontSize: 13, lineHeight: 1.45, color: "var(--theme-elevation-700)" }}>
-        <strong style={{ color: "var(--theme-text)" }}>Photo actuelle sur le site.</strong>
+        <strong style={{ color: "var(--theme-text)" }}>Aucune photo choisie : le site garde celle-ci.</strong>
         <br />
-        Pour la changer, choisissez ou envoyez une autre photo juste au-dessus.
+        Choisissez ou envoyez une autre photo juste au-dessus.
       </p>
     </div>
   );
