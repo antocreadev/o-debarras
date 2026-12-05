@@ -10,9 +10,10 @@ import { Button, Reveal, Section, SectionHeading } from "@/components/site/ui";
 import { HeroFacts } from "@/components/site/zones/blocks";
 
 export const metadata: Metadata = {
-  title: "Zones d'Intervention en Corse | O'Débarras",
+  title: "Zones d'intervention : débarras partout en Corse | Ò Débarras",
   description:
-    "O'Débarras intervient dans toute la Corse pour vos besoins de débarras. Découvrez toutes nos zones d'intervention.",
+    "Ò Débarras intervient dans toute la Corse : Bastia, Ajaccio, Porto-Vecchio, Corte, Calvi, Bonifacio et toutes les communes de Haute-Corse et de Corse-du-Sud.",
+  alternates: { canonical: "/zones" },
 };
 
 export default async function ZonesPage() {

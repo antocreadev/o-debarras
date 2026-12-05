@@ -1,5 +1,7 @@
 import { getSiteData } from "@/lib/v/data";
 
+const VILLES = ["Bastia", "Ajaccio", "Porto-Vecchio", "Corte", "Calvi", "L'Île-Rousse", "Bonifacio", "Propriano", "Sartène", "Ghisonaccia", "Aléria", "Saint-Florent", "Biguglia", "Borgo", "Lucciana"];
+
 export async function StructuredData() {
   const site = await getSiteData();
   const schema = {
@@ -9,6 +11,7 @@ export async function StructuredData() {
         "@type": "LocalBusiness",
         "@id": "https://www.odebarras-corse.fr/#organization",
         name: "Ò Débarras",
+        alternateName: ["O Débarras", "O'Débarras", "Ò Débarras Corse"],
         image: "https://www.odebarras-corse.fr/logo.svg",
         logo: "https://www.odebarras-corse.fr/logo.svg",
         url: "https://www.odebarras-corse.fr",
@@ -16,10 +19,13 @@ export async function StructuredData() {
         email: "odebarras2b@gmail.com",
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Corse",
+          streetAddress: "Les Jadins de Ville",
+          addressLocality: "Ville-di-Pietrabugno",
+          postalCode: "20200",
           addressRegion: "Corse",
           addressCountry: "FR",
         },
+        geo: { "@type": "GeoCoordinates", latitude: 42.7165, longitude: 9.4263 },
         aggregateRating: {
           "@type": "AggregateRating",
           ratingValue: site.avisNote.replace(",", "."),
@@ -33,51 +39,32 @@ export async function StructuredData() {
           reviewBody: r.description,
           reviewRating: { "@type": "Rating", ratingValue: String(r.rating) },
         })),
-        sameAs: [site.facebook, site.instagram, site.googleReviews].filter(Boolean),
+        sameAs: [
+          "https://www.google.com/maps?cid=1600218853718665676",
+          site.facebook,
+          site.instagram,
+        ].filter((u, i, t) => u && t.indexOf(u) === i),
+        hasMap: "https://www.google.com/maps?cid=1600218853718665676",
+        foundingDate: "2020",
+        founder: { "@type": "Person", name: "Kevin Capuran" },
+        vatID: "FR66892485087",
+        identifier: { "@type": "PropertyValue", propertyID: "SIREN", value: "892485087" },
         knowsAbout: [
-          "Débarras de maison",
+          "Débarras de maison et d'appartement",
+          "Vide-maison après décès et succession",
           "Syndrome de Diogène",
-          "Nettoyage après décès",
-          "Débarras de cave",
-          "Débarras de grenier",
-          "Débarras de locaux professionnels et associatifs",
+          "Débarras de cave, grenier et garage",
+          "Débarras de locaux professionnels",
+          "Tri, recyclage et dons",
         ],
-        paymentAccepted: ["Cash", "Credit Card", "Check", "Wire Transfer"],
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 42.0396,
-          longitude: 9.0129,
-        },
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            opens: "08:00",
-            closes: "18:00",
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: "Saturday",
-            opens: "09:00",
-            closes: "12:00",
-          },
+        areaServed: [
+          { "@type": "AdministrativeArea", name: "Corse" },
+          { "@type": "AdministrativeArea", name: "Haute-Corse" },
+          { "@type": "AdministrativeArea", name: "Corse-du-Sud" },
+          ...VILLES.map((name) => ({ "@type": "City", name })),
         ],
-        priceRange: "€€",
-        areaServed: {
-          "@type": "GeoCircle",
-          geoMidpoint: {
-            "@type": "GeoCoordinates",
-            latitude: 42.0396,
-            longitude: 9.0129,
-          },
-          geoRadius: "100000",
-        },
         description:
-          "Expert en débarras en Corse depuis 2020. Intervention rapide et discrète pour particuliers et professionnels. Service de débarras de maisons, appartements, caves, greniers, locaux professionnels / associatifs et cas de syndrome de Diogène.",
-        founder: {
-          "@type": "Person",
-          name: "Ò Débarras",
-        },
+          "Ò Débarras est une entreprise de débarras basée à Bastia (Ville-di-Pietrabugno) qui intervient partout en Corse depuis 2020 : maisons, appartements, caves, greniers, successions, syndrome de Diogène et locaux professionnels. Tri, recyclage et dons. Devis gratuit.",
       },
       {
         "@type": "Service",
@@ -86,10 +73,7 @@ export async function StructuredData() {
         provider: {
           "@id": "https://www.odebarras-corse.fr/#organization",
         },
-        areaServed: {
-          "@type": "State",
-          name: "Corse",
-        },
+        areaServed: { "@type": "AdministrativeArea", name: "Corse" },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services de Débarras",
@@ -128,9 +112,10 @@ export async function StructuredData() {
         "@type": "WebSite",
         "@id": "https://www.odebarras-corse.fr/#website",
         url: "https://www.odebarras-corse.fr",
-        name: "Ò Débarras - Service de Débarras Professionnel en Corse",
+        name: "Ò Débarras",
+        alternateName: "O Débarras",
         description:
-          "Expert en débarras en Corse depuis 2020. Intervention rapide et discrète pour particuliers et professionnels.",
+          "Entreprise de débarras en Corse depuis 2020, basée à Bastia.",
         publisher: {
           "@id": "https://www.odebarras-corse.fr/#organization",
         },

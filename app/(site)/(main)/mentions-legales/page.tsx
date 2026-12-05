@@ -5,6 +5,7 @@ import { metadataPage } from "@/lib/pages/data";
 /* Textes et photos modifiables dans l'admin : « Pages du site » › mentions-legales */
 
 const base: Metadata = {
+  alternates: { canonical: "/mentions-legales" },
   title: "Mentions Légales | Ò Débarras",
   description:
     "Mentions légales du site Ò Débarras, entreprise spécialisée dans le débarras en Corse. Informations légales sur l'éditeur, l'hébergeur et les droits de propriété intellectuelle.",

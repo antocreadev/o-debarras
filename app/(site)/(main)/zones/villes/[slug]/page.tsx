@@ -29,9 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const corse = city.corseName && city.corseName !== city.name ? ` (${city.corseName})` : "";
   return {
-    title: `Débarras ${city.name} (${city.corseName}) | O'Débarras`,
-    description: `Service de débarras professionnel à ${city.name} en Corse. Intervention rapide, devis gratuit. Particuliers et professionnels.`,
+    title: `Débarras à ${city.name}${corse} | Ò Débarras`,
+    description: `Débarras à ${city.name} (${city.region}) : maisons, appartements, caves, greniers, successions et locaux professionnels. Ò Débarras intervient partout en Corse depuis 2020. Devis gratuit au 07 84 71 73 01.`,
+    alternates: { canonical: `/zones/villes/${city.slug}` },
   };
 }
 

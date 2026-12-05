@@ -30,9 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const corse = region.corseName && region.corseName !== region.name ? ` (${region.corseName})` : "";
   return {
-    title: `Débarras ${region.name} (${region.corseName}) | O'Débarras`,
-    description: `Service de débarras professionnel en ${region.name}. ${region.description}. Intervention rapide dans toutes les communes.`,
+    title: `Débarras ${region.name}${corse} | Ò Débarras`,
+    description: `Débarras en ${region.name} : ${region.description}. Ò Débarras intervient dans toutes les communes, devis gratuit au 07 84 71 73 01.`,
+    alternates: { canonical: `/zones/${region.slug}` },
   };
 }
 

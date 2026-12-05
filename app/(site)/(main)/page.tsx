@@ -1,8 +1,10 @@
+import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
 import { CtaBand } from "@/components/site/chrome";
 import {
   HomeAudiences,
   HomeEngagement,
+  HomeFaq,
   HomeHero,
   HomeProcess,
   HomeProofs,
@@ -14,6 +16,10 @@ import {
 } from "@/components/site/home";
 
 export const revalidate = 300;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
@@ -29,6 +35,7 @@ export default function Home() {
       <HomeEngagement />
       <HomeZones />
       <HomeSocial />
+      <HomeFaq />
       <CtaBand />
     </>
   );

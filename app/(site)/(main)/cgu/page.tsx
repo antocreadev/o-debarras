@@ -5,6 +5,7 @@ import { metadataPage } from "@/lib/pages/data";
 /* Textes et photos modifiables dans l'admin : « Pages du site » › cgu */
 
 const base: Metadata = {
+  alternates: { canonical: "/cgu" },
   title: "Conditions Générales d'Utilisation | Ò Débarras",
   description:
     "Consultez les conditions générales d'utilisation du site Ò Débarras, spécialiste du débarras en Corse. Informations sur l'utilisation de notre site web et de nos services.",

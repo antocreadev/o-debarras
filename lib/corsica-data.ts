@@ -285,11 +285,14 @@ export const corsicaRegions = [
   },
 ];
 
-export const allCities = corsicaRegions.flatMap((region) =>
-  region.cities.map((city) => ({
-    ...city,
-    region: region.name,
-    regionSlug: region.slug,
-    regionCorseName: region.corseName,
-  }))
-);
+// Quelques communes sont listées dans deux micro-régions : une seule page par commune.
+export const allCities = corsicaRegions
+  .flatMap((region) =>
+    region.cities.map((city) => ({
+      ...city,
+      region: region.name,
+      regionSlug: region.slug,
+      regionCorseName: region.corseName,
+    }))
+  )
+  .filter((c, i, t) => t.findIndex((x) => x.slug === c.slug) === i);
