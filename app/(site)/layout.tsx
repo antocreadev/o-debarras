@@ -249,8 +249,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <head>
+        {/* animations d'apparition : actives seulement si JavaScript tourne */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         {/* DNS Prefetch & Preconnect pour performances */}
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
@@ -291,7 +293,7 @@ export default function RootLayout({
         <link rel="alternate" type="text/turtle" href="/.well-known/void.ttl" />
         <link rel="author" type="text/plain" href="/humans.txt" />
         <link rel="help" type="text/plain" href="/.well-known/security.txt" />
-        <meta name="theme-color" content="#064e3b" />
+        <meta name="theme-color" content="#121a14" />
         <meta name="msapplication-TileColor" content="#064e3b" />
         <meta name="msapplication-navbutton-color" content="#064e3b" />
 

@@ -342,7 +342,7 @@ export function generateImageGallerySchema(
     "@type": "ImageGallery",
     image: images.map((img) => ({
       "@type": "ImageObject",
-      url: `https://www.odebarras-corse.fr${img.url}`,
+      url: /^https?:/.test(img.url) ? img.url : `https://www.odebarras-corse.fr${img.url}`,
       caption: img.caption,
     })),
   };

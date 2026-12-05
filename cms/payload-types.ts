@@ -164,7 +164,7 @@ export interface Chantier {
   createdAt: string;
 }
 /**
- * Les photos sont réduites et converties automatiquement (format WebP, 1920 px maximum) pour économiser l'espace gratuit. Vidéos : MP4 de 25 Mo maximum, de préférence courtes.
+ * Envoyez vos photos telles quelles, depuis votre téléphone ou votre ordinateur : elles sont allégées automatiquement. Vidéos : format MP4, 25 Mo maximum, de préférence courtes.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "medias".
@@ -175,7 +175,6 @@ export interface Media {
    * Une phrase simple, par exemple « Salon vidé à Bastia ». Utile pour Google et l'accessibilité.
    */
   alt: string;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -475,7 +474,6 @@ export interface ZonesSelect<T extends boolean = true> {
  */
 export interface MediasSelect<T extends boolean = true> {
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -567,17 +565,25 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Tous les textes de la page d'accueil, dans l'ordre où ils apparaissent. Modifiez, puis cliquez sur « Enregistrer » : le site est mis à jour en moins d'une minute.
+ * Tous les textes de la page d'accueil, dans l'ordre où ils apparaissent. Modifiez, puis cliquez sur « Sauvegarder » : le site est mis à jour en moins d'une minute.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "accueil".
  */
 export interface Accueil {
   id: number;
+  /**
+   * Elles passent l'une après l'autre, puis recommencent. Glissez-les pour changer l'ordre, cliquez sur la croix pour en retirer une. Laissez vide pour garder la vidéo actuelle.
+   */
+  heroVideos?: (number | Media)[] | null;
+  /**
+   * Des vidéos filmées à la verticale, montrées à la place des précédentes sur téléphone. Si vous n'en mettez pas, les téléphones affichent les vidéos ci-dessus, recadrées.
+   */
+  heroVideosMobile?: (number | Media)[] | null;
   heroTitre: string;
   heroTexte: string;
   /**
-   * Laissez vide pour garder la photo actuelle (l'équipe en combinaison sur le toit).
+   * Facultatif. Elle s'affiche une fraction de seconde, le temps que la vidéo démarre.
    */
   heroPhoto?: (number | null) | Media;
   boutonDevis?: string | null;
@@ -646,6 +652,8 @@ export interface Info {
  * via the `definition` "accueil_select".
  */
 export interface AccueilSelect<T extends boolean = true> {
+  heroVideos?: T;
+  heroVideosMobile?: T;
   heroTitre?: T;
   heroTexte?: T;
   heroPhoto?: T;

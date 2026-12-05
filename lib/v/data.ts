@@ -16,6 +16,8 @@ export type AvisData = { name: string; description: string; date: string; rating
 export type ZoneData = { slug: string; name: string; corse: string; cities: { slug: string; name: string; lat?: number | null; lon?: number | null }[] };
 export type AccueilData = {
   heroTitre: string; heroTexte: string; heroPhoto?: string; boutonDevis: string; boutonContact: string;
+  /** vidéos du haut de page, jouées à la suite (ordinateur, puis téléphone) */
+  heroVideos: string[]; heroVideosMobile: string[];
   etapesTitre: string; etapesTexte: string; etapes: { titre: string; texte: string }[];
   servicesTitre: string; servicesTexte: string;
   realisationsTitre: string; realisationsTexte: string; realisationsEncadreTitre: string; realisationsEncadre: string;
@@ -96,9 +98,13 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
       apres: url(c.apres as Media),
       instagram: c.instagram ?? undefined,
     });
-    const a = accueilDoc as unknown as Record<string, unknown> & { heroPhoto?: Media; etapes?: { titre: string; texte: string }[]; publics?: { titre: string; texte?: string | null }[] };
+    const a = accueilDoc as unknown as Record<string, unknown> & { heroPhoto?: Media; heroVideos?: Media[] | null; heroVideosMobile?: Media[] | null; etapes?: { titre: string; texte: string }[]; publics?: { titre: string; texte?: string | null }[] };
+    const videos = (l?: Media[] | null) => {
+      const urls = (l ?? []).map((m) => url(m)).filter(Boolean);
+      return urls.length ? urls : undefined;
+    };
     const accueil: Partial<AccueilData> = Object.fromEntries(
-      Object.entries({ ...a, heroPhoto: url(a.heroPhoto) || undefined }).filter(([k, v]) => v !== null && v !== undefined && v !== "" && !["id", "updatedAt", "createdAt", "globalType"].includes(k)),
+      Object.entries({ ...a, heroPhoto: url(a.heroPhoto) || undefined, heroVideos: videos(a.heroVideos), heroVideosMobile: videos(a.heroVideosMobile) }).filter(([k, v]) => v !== null && v !== undefined && v !== "" && !["id", "updatedAt", "createdAt", "globalType"].includes(k)),
     ) as Partial<AccueilData>;
     const phone = (infos as { telephone?: string }).telephone || repli.phone;
     const i = infos as unknown as Record<string, unknown> & { chiffres?: { valeur: string; libelle: string }[] };

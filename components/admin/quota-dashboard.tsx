@@ -90,7 +90,7 @@ export function QuotaDashboard() {
     <section style={{ marginBottom: 36 }}>
       <h2 style={{ margin: 0, fontSize: 26 }}>Que voulez-vous faire ?</h2>
       <p style={{ margin: "6px 0 18px", color: "var(--theme-elevation-600)" }}>
-        Choisissez une action. Après « Enregistrer », le site se met à jour tout seul en moins d'une minute.
+        Choisissez une action. Après « Sauvegarder », le site se met à jour tout seul en moins d'une minute.
       </p>
       <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))" }}>
         {actions.map((a) => (

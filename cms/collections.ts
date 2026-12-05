@@ -76,7 +76,8 @@ export const Medias: CollectionConfig = {
     formatOptions: { format: "webp", options: { quality: 72, effort: 5 } },
     imageSizes: [{ name: "vignette", width: 640, formatOptions: { format: "webp", options: { quality: 65 } } }],
     adminThumbnail: ({ doc }) => {
-      const d = doc as { url?: string; sizes?: { vignette?: { url?: string } } };
+      const d = doc as { url?: string; mimeType?: string; sizes?: { vignette?: { url?: string } } };
+      if (d.mimeType?.startsWith("video/")) return null;
       return d.sizes?.vignette?.url || d.url || null;
     },
     focalPoint: false,
@@ -112,7 +113,7 @@ export const Chantiers: CollectionConfig = {
     preview: () => "/realisations",
   },
   fields: [
-    aide("/admin/aide/realisations-page.webp", "Chaque réalisation devient une carte avant / après sur la page « Réalisations ».", "/realisations"),
+    aide("/admin/aide/realisations-page.webp", "Chaque réalisation devient un comparateur avant / après (on fait glisser la poignée) sur la page « Réalisations ». Cochez « page d'accueil » pour la montrer aussi en haut de l'accueil : la première de la liste est affichée en grand.", "/realisations"),
     { type: "row", fields: [
       { name: "titre", label: "Titre", type: "text", required: true, admin: { placeholder: "Une maison et ses trois caves" } },
       { name: "lieu", label: "Lieu", type: "text", required: true, admin: { placeholder: "Meria, Cap Corse" } },
@@ -152,7 +153,7 @@ export const Avis: CollectionConfig = {
     preview: () => "/#avis",
   },
   fields: [
-    aide("/admin/aide/avis.webp", "Les avis défilent dans le carrousel « Avis Google » de la page d'accueil.", "/"),
+    aide("/admin/aide/avis.webp", "Les avis défilent sur deux rangées dans la partie « Témoignages » de la page d'accueil.", "/#avis"),
     { type: "row", fields: [
       { name: "auteur", label: "Nom du client", type: "text", required: true },
       { name: "note", label: "Note sur 5", type: "number", min: 1, max: 5, defaultValue: 5, required: true },
@@ -193,7 +194,7 @@ export const Services: CollectionConfig = {
     preview: () => "/#services",
   },
   fields: [
-    aide("/admin/aide/services.webp", "Chaque service est une carte avec sa photo avant / après, sur la page d'accueil.", "/"),
+    aide("/admin/aide/services.webp", "Chaque service est une grande carte sur la page d'accueil, illustrée par la photo « après ».", "/#services"),
     { name: "titre", label: "Titre", type: "text", required: true },
     { name: "description", label: "Description", type: "textarea", required: true },
     {
@@ -227,7 +228,7 @@ export const Zones: CollectionConfig = {
     preview: () => "/zones",
   },
   fields: [
-    aide("/admin/aide/zones.webp", "Les zones apparaissent sur la page d'accueil (carte et liste) et dans le pied de page.", "/zones"),
+    aide("/admin/aide/zones.webp", "Les zones apparaissent sur la carte interactive de la page d'accueil et sur la page « Zones ».", "/#zones"),
     { type: "row", fields: [
       { name: "nom", label: "Nom", type: "text", required: true },
       { name: "nomCorse", label: "Nom en corse", type: "text" },
