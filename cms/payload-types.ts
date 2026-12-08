@@ -99,10 +99,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     accueil: Accueil;
+    autresPages: AutresPage;
     infos: Info;
   };
   globalsSelect: {
     accueil: AccueilSelect<false> | AccueilSelect<true>;
+    autresPages: AutresPagesSelect<false> | AutresPagesSelect<true>;
     infos: InfosSelect<false> | InfosSelect<true>;
   };
   locale: null;
@@ -953,6 +955,7 @@ export interface Media {
    * Une phrase simple, par exemple « Salon vidé à Bastia ». Utile pour Google et l'accessibilité.
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1692,6 +1695,7 @@ export interface ZonesSelect<T extends boolean = true> {
  */
 export interface MediasSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1830,6 +1834,18 @@ export interface Accueil {
         id?: string | null;
       }[]
     | null;
+  engagementSurtitre?: string | null;
+  engagementCitation?: string | null;
+  /**
+   * Dans l'ordre : le 1er a l'icône du cœur, le 2e celle du recyclage, le 3e celle du camion.
+   */
+  engagementPoints?:
+    | {
+        titre: string;
+        texte: string;
+        id?: string | null;
+      }[]
+    | null;
   avisTitre?: string | null;
   avisTexte?: string | null;
   zonesTitre?: string | null;
@@ -1852,9 +1868,84 @@ export interface Accueil {
         id?: string | null;
       }[]
     | null;
+  faqTitre?: string | null;
+  faqTexte?: string | null;
+  /**
+   * Écrivez {telephone} pour afficher le numéro de téléphone à jour.
+   */
+  faqQuestions?:
+    | {
+        question: string;
+        reponse: string;
+        id?: string | null;
+      }[]
+    | null;
   ctaTitre?: string | null;
   ctaTexte?: string | null;
   piedTexte?: string | null;
+  /**
+   * 60 à 70 caractères environ. Gardez « débarras » et « Corse ».
+   */
+  seoTitre?: string | null;
+  /**
+   * 150 caractères environ.
+   */
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Les textes des pages Contact, Réalisations et Zones. Les coordonnées, les chantiers et les communes se gèrent dans leurs rubriques.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "autresPages".
+ */
+export interface AutresPage {
+  id: number;
+  contactTitre: string;
+  contactTexte: string;
+  contactJoindreTitre: string;
+  contactJoindreTexte: string;
+  contactUrgenceTitre: string;
+  contactUrgenceTexte: string;
+  contactEnsuiteTitre: string;
+  contactEnsuiteTexte: string;
+  contactCtaTitre: string;
+  /**
+   * 60 à 70 caractères environ.
+   */
+  contactSeoTitre: string;
+  /**
+   * 150 caractères environ.
+   */
+  contactSeoDescription: string;
+  realisationsTitre: string;
+  realisationsTexte: string;
+  realisationsUneTitre: string;
+  realisationsGalerieTitre: string;
+  realisationsConsigne: string;
+  /**
+   * 60 à 70 caractères environ.
+   */
+  realisationsSeoTitre: string;
+  /**
+   * 150 caractères environ.
+   */
+  realisationsSeoDescription: string;
+  zonesTitre: string;
+  zonesTexte: string;
+  zonesCarteTitre: string;
+  zonesCarteTexte: string;
+  zonesCtaTitre: string;
+  zonesCtaTexte: string;
+  /**
+   * 60 à 70 caractères environ.
+   */
+  zonesSeoTitre: string;
+  /**
+   * 150 caractères environ.
+   */
+  zonesSeoDescription: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1930,6 +2021,15 @@ export interface AccueilSelect<T extends boolean = true> {
         texte?: T;
         id?: T;
       };
+  engagementSurtitre?: T;
+  engagementCitation?: T;
+  engagementPoints?:
+    | T
+    | {
+        titre?: T;
+        texte?: T;
+        id?: T;
+      };
   avisTitre?: T;
   avisTexte?: T;
   zonesTitre?: T;
@@ -1946,9 +2046,55 @@ export interface AccueilSelect<T extends boolean = true> {
         vues?: T;
         id?: T;
       };
+  faqTitre?: T;
+  faqTexte?: T;
+  faqQuestions?:
+    | T
+    | {
+        question?: T;
+        reponse?: T;
+        id?: T;
+      };
   ctaTitre?: T;
   ctaTexte?: T;
   piedTexte?: T;
+  seoTitre?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "autresPages_select".
+ */
+export interface AutresPagesSelect<T extends boolean = true> {
+  contactTitre?: T;
+  contactTexte?: T;
+  contactJoindreTitre?: T;
+  contactJoindreTexte?: T;
+  contactUrgenceTitre?: T;
+  contactUrgenceTexte?: T;
+  contactEnsuiteTitre?: T;
+  contactEnsuiteTexte?: T;
+  contactCtaTitre?: T;
+  contactSeoTitre?: T;
+  contactSeoDescription?: T;
+  realisationsTitre?: T;
+  realisationsTexte?: T;
+  realisationsUneTitre?: T;
+  realisationsGalerieTitre?: T;
+  realisationsConsigne?: T;
+  realisationsSeoTitre?: T;
+  realisationsSeoDescription?: T;
+  zonesTitre?: T;
+  zonesTexte?: T;
+  zonesCarteTitre?: T;
+  zonesCarteTexte?: T;
+  zonesCtaTitre?: T;
+  zonesCtaTexte?: T;
+  zonesSeoTitre?: T;
+  zonesSeoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Instagram, MapPin, Phone } from "lucide-react";
-import { getSiteData } from "@/lib/v/data";
+import { getAutresPages, getSiteData } from "@/lib/v/data";
 import { VideosReseaux } from "@/components/site/social";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import {
@@ -14,7 +14,7 @@ import { Button, Reveal, Section, SectionHeading } from "@/components/site/ui";
 import { BeforeAfter } from "@/components/site/before-after";
 import { ChantierRow, HeroFacts } from "@/components/site/zones/blocks";
 
-export const metadata: Metadata = {
+const base: Metadata = {
   title: "Réalisations Ò Débarras Corse | Photos Avant/Après",
   description:
     "Découvrez nos réalisations de débarras en Corse. Photos avant/après de caves, Diogène, locaux professionnels. Résultats garantis.",
@@ -61,10 +61,16 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAutresPages();
+  return { ...base, title: t.realisationsSeoTitre, description: t.realisationsSeoDescription, openGraph: { ...base.openGraph, title: t.realisationsSeoTitre, description: t.realisationsSeoDescription }, twitter: { ...base.twitter, title: t.realisationsSeoTitre, description: t.realisationsSeoDescription } };
+}
+
 export const revalidate = 300;
 
 export default async function RealisationsPage() {
   const site = await getSiteData();
+  const t = await getAutresPages();
   const chantiers = site.realisations.filter((c) => c.avant && c.apres);
   const une = chantiers.filter((c) => c.chiffres.length || c.instagram || c.facebook);
   const autres = chantiers.filter((c) => !(c.chiffres.length || c.instagram || c.facebook));
@@ -90,8 +96,8 @@ export default async function RealisationsPage() {
 
       <PageHero
         kicker="Portfolio"
-        title="Nos réalisations"
-        text="Découvrez nos transformations avant/après et la qualité de notre travail, chantier par chantier, partout en Corse."
+        title={t.realisationsTitre}
+        text={t.realisationsTexte}
         image="/v/bastia-saint-nicolas-apres.webp"
         imageAlt="Un appartement de 200 m² vidé par Ò Débarras, place Saint-Nicolas à Bastia"
         breadcrumbs={[{ label: "Réalisations" }]}
@@ -118,8 +124,8 @@ export default async function RealisationsPage() {
           <SectionHeading
             index={n()}
             kicker="À la une"
-            title="Chaque chantier, avant et après notre passage"
-            text="Faites glisser la poignée sur chaque photo pour comparer."
+            title={t.realisationsUneTitre}
+            text={t.realisationsConsigne}
           />
           <ol className="mt-16 space-y-16 sm:mt-20 sm:space-y-0">
             {une.map((c, i) => (
@@ -137,8 +143,8 @@ export default async function RealisationsPage() {
           <SectionHeading
             index={n()}
             kicker="Galerie"
-            title={une.length ? "D'autres transformations" : "Chaque chantier, avant et après notre passage"}
-            text="Faites glisser la poignée sur chaque photo pour comparer."
+            title={une.length ? t.realisationsGalerieTitre : t.realisationsUneTitre}
+            text={t.realisationsConsigne}
           />
           <ul className="mt-14 grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-3">
             {autres.map((c, i) => (

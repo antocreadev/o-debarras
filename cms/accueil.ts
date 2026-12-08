@@ -1,5 +1,21 @@
 import type { Field, GlobalConfig } from "payload";
 
+/** Questions fréquentes de l'accueil au départ ({telephone} = numéro à jour). */
+export const FAQ_ACCUEIL: { question: string; reponse: string }[] = [
+  { question: "Quelle entreprise contacter pour un débarras en Corse\u00a0?", reponse: "Ò Débarras est une entreprise de débarras créée en 2020 et basée à Bastia (Ville-di-Pietrabugno). Elle intervient dans toute la Corse, en Haute-Corse comme en Corse-du-Sud : Bastia, Ajaccio, Porto-Vecchio, Corte, Calvi, Bonifacio et les villages. Devis gratuit au {telephone}." },
+  { question: "Que débarrasse Ò Débarras\u00a0?", reponse: "Maisons, appartements, caves, greniers et garages, vide-maisons après décès ou succession, logements touchés par le syndrome de Diogène, et locaux professionnels : boutiques, bureaux, restaurants, hôtels, entrepôts." },
+  { question: "Intervenez-vous à Ajaccio et dans le sud de la Corse\u00a0?", reponse: "Oui. Ò Débarras intervient à Ajaccio, Porto-Vecchio, Propriano, Sartène, Bonifacio et dans toute la Corse-du-Sud, comme en Haute-Corse." },
+  { question: "Combien coûte un débarras\u00a0?", reponse: "Le prix dépend du volume, de l'accès et du lieu. Ò Débarras établit un devis gratuit et sans engagement, envoyé sous 24 h." },
+  { question: "Quel est le délai d'intervention\u00a0?", reponse: "L'intervention a lieu généralement sous 48 h après l'accord sur le devis, à une date choisie avec vous." },
+  { question: "Que deviennent les meubles et les objets\u00a0?", reponse: "Tout est trié : ce qui est en bon état est donné à des associations, chaque matière part dans la bonne filière de recyclage, le reste en déchetterie agréée. Les lieux sont rendus propres." },
+];
+
+export const ENGAGEMENT_POINTS: { titre: string; texte: string }[] = [
+  { titre: "Donner", texte: "Les meubles, objets et vêtements en bon état sont remis à des associations." },
+  { titre: "Recycler", texte: "Chaque matière est orientée vers la bonne filière, jusqu'à la recyclerie spécialisée." },
+  { titre: "Évacuer", texte: "Le reste part en déchetterie agréée. Les lieux sont rendus propres." },
+];
+
 /** Encadré d'aide : capture de la section concernée + lien pour la voir sur le site */
 export const aide = (image: string, texte: string, lien = "/"): Field => ({
   name: `aide_${image.replace(/\W/g, "_")}`,
@@ -144,7 +160,28 @@ export const Accueil: GlobalConfig = {
           ],
         },
         {
-          label: "6. Avis",
+          label: "6. Anti-gaspi",
+          fields: [
+            aide("/admin/aide/engagement.webp", "Le grand bandeau sombre avec la citation et les trois engagements (donner, recycler, évacuer).", "/#engagement"),
+            { name: "engagementSurtitre", label: "Petit titre au-dessus", type: "text", defaultValue: "Anti-gaspi" },
+            { name: "engagementCitation", label: "Citation en grand", type: "textarea", defaultValue: "Nous ne sommes pas une association. Nous sommes une entreprise. Une entreprise engagée.", admin: { rows: 2 } },
+            {
+              name: "engagementPoints",
+              label: "Les trois engagements",
+              type: "array",
+              maxRows: 3,
+              labels: { singular: "Engagement", plural: "Engagements" },
+              defaultValue: ENGAGEMENT_POINTS,
+              admin: { description: "Dans l'ordre : le 1er a l'icône du cœur, le 2e celle du recyclage, le 3e celle du camion." },
+              fields: [
+                { name: "titre", label: "Titre", type: "text", required: true },
+                { name: "texte", label: "Texte", type: "textarea", required: true, admin: { rows: 2 } },
+              ],
+            },
+          ],
+        },
+        {
+          label: "7. Avis",
           fields: [
             aide("/admin/aide/avis.webp", "Les avis qui défilent. Les avis eux-mêmes se gèrent dans « Avis clients ».", "/#avis"),
             { name: "avisTitre", label: "Titre", type: "text", defaultValue: "Avis Google" },
@@ -152,7 +189,7 @@ export const Accueil: GlobalConfig = {
           ],
         },
         {
-          label: "7. Zones",
+          label: "8. Zones",
           fields: [
             aide("/admin/aide/zones.webp", "La carte interactive de la Corse. Les zones et communes se gèrent dans « Zones et communes ».", "/#zones"),
             { name: "zonesTitre", label: "Titre", type: "text", defaultValue: "Intervention dans toute la Corse" },
@@ -160,9 +197,9 @@ export const Accueil: GlobalConfig = {
           ],
         },
         {
-          label: "8. Réseaux sociaux",
+          label: "9. Réseaux sociaux",
           fields: [
-            aide("/admin/aide/reseaux.webp", "Les vidéos de chantiers en bas de la page d'accueil et de la page Réalisations. Un clic ouvre la vidéo sur Facebook.", "/#reseaux"),
+            aide("/admin/aide/reseaux.webp", "Les vidéos de chantiers en bas de la page d'accueil et de la page Réalisations. Sur chaque vidéo, le visiteur choisit Facebook ou Instagram (le bouton Instagram apparaît si son lien est rempli).", "/#reseaux"),
             { name: "reseauxTitre", label: "Titre", type: "text", defaultValue: "Nos chantiers en vidéo" },
             { name: "reseauxTexte", label: "Phrase sous le titre", type: "textarea", defaultValue: "Plus de 60 000 vues sur Facebook. Chaque semaine, une nouvelle intervention filmée, partout en Corse." },
             {
@@ -187,12 +224,40 @@ export const Accueil: GlobalConfig = {
           ],
         },
         {
-          label: "9. Bas de page",
+          label: "10. Questions fréquentes",
+          fields: [
+            aide("/admin/aide/questions.webp", "Les questions-réponses en bas de la page d'accueil. Google et les assistants comme ChatGPT reprennent souvent ces réponses telles quelles : gardez-les courtes et précises.", "/#questions"),
+            { name: "faqTitre", label: "Titre", type: "text", defaultValue: "Débarras en Corse\u00a0: vos questions" },
+            { name: "faqTexte", label: "Phrase sous le titre", type: "text", defaultValue: "L'essentiel à savoir avant de demander votre devis." },
+            {
+              name: "faqQuestions",
+              label: "Questions",
+              type: "array",
+              labels: { singular: "Question", plural: "Questions" },
+              defaultValue: FAQ_ACCUEIL,
+              admin: { description: "Écrivez {telephone} pour afficher le numéro de téléphone à jour." },
+              fields: [
+                { name: "question", label: "Question", type: "text", required: true },
+                { name: "reponse", label: "Réponse", type: "textarea", required: true, admin: { rows: 3 } },
+              ],
+            },
+          ],
+        },
+        {
+          label: "11. Bas de page",
           fields: [
             aide("/admin/aide/cta.webp", "Le grand encadré « Besoin d'un débarras ? » en bas de toutes les pages, et la présentation du pied de page."),
             { name: "ctaTitre", label: "Titre", type: "text", defaultValue: "Besoin d'un débarras ?" },
             { name: "ctaTexte", label: "Texte", type: "textarea", defaultValue: "Contactez-nous dès maintenant pour un devis gratuit et sans engagement. Intervention rapide dans toute la Corse." },
             { name: "piedTexte", label: "Présentation dans le pied de page", type: "textarea", defaultValue: "Votre partenaire de confiance pour tous vos besoins de débarras en Corse depuis 2020." },
+          ],
+        },
+        {
+          label: "12. Google",
+          description: "Ce que Google affiche pour la page d'accueil dans ses résultats.",
+          fields: [
+            { name: "seoTitre", label: "Titre dans Google", type: "text", defaultValue: "Ò Débarras | Entreprise de débarras en Corse (Bastia, Ajaccio, toute l'île)", admin: { description: "60 à 70 caractères environ. Gardez « débarras » et « Corse »." } },
+            { name: "seoDescription", label: "Description dans Google", type: "textarea", defaultValue: "Ò Débarras, entreprise de débarras basée à Bastia, vide maisons, appartements, caves, greniers et locaux professionnels partout en Corse depuis 2020. Devis gratuit au 07 84 71 73 01.", admin: { rows: 3, description: "150 caractères environ." } },
           ],
         },
       ],

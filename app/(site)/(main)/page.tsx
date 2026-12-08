@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/structured-data";
+import { getSiteData } from "@/lib/v/data";
 import { CtaBand } from "@/components/site/chrome";
 import {
   HomeAudiences,
@@ -17,9 +18,14 @@ import {
 
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { accueil: a } = await getSiteData();
+  return {
+    ...(a.seoTitre ? { title: { absolute: a.seoTitre } } : {}),
+    ...(a.seoDescription ? { description: a.seoDescription } : {}),
+    alternates: { canonical: "/" },
+  };
+}
 
 export default function Home() {
   return (

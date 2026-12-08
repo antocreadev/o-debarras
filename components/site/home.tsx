@@ -12,6 +12,7 @@ import { Words } from "./page-hero";
 import { Button, Faq, Kicker, Reveal, Section, SectionHeading, Stars, Steps, TextLink } from "./ui";
 import { StructuredDataComponent } from "@/components/structured-data-component";
 import { generateFAQSchema } from "@/lib/seo-utils";
+import { FAQ_ACCUEIL } from "@/cms/accueil";
 
 /* ------------------------------------------------------------------ */
 /* Ouverture : vidéos plein écran                                      */
@@ -363,21 +364,24 @@ export async function HomeAudiences() {
 /* Engagement anti-gaspi                                               */
 /* ------------------------------------------------------------------ */
 
-export function HomeEngagement() {
+export async function HomeEngagement() {
+  const { accueil: a } = await getSiteData();
   const icones = [HandHeart, Recycle, Truck];
+  const citation = (a.engagementCitation ?? engagement.quote).trim();
+  const points = a.engagementPoints?.length ? a.engagementPoints.map((p) => ({ title: p.titre, text: p.texte })) : engagement.points;
   return (
-    <section className="grain relative overflow-hidden bg-[var(--night)] py-20 sm:py-28 lg:py-32">
+    <section id="engagement" className="grain relative overflow-hidden bg-[var(--night)] py-20 sm:py-28 lg:py-32">
       <div className="v-wrap">
         <Reveal>
-          <Kicker index="06">Anti-gaspi</Kicker>
+          <Kicker index="06">{a.engagementSurtitre ?? "Anti-gaspi"}</Kicker>
         </Reveal>
         <Reveal delay={100}>
           <blockquote className="display mt-8 max-w-5xl text-[2.1rem] sm:text-[3.4rem] lg:text-[4.2rem]">
-            « {engagement.quote.replace(/\.$/, "")}<span className="t-gold">.</span> »
+            « {citation.replace(/\.$/, "")}{citation.endsWith(".") ? <span className="t-gold">.</span> : null} »
           </blockquote>
         </Reveal>
         <ul className="mt-16 grid gap-px overflow-hidden rounded-[22px] border border-[var(--v-line)] bg-[var(--v-line)] md:grid-cols-3">
-          {engagement.points.map((p, i) => {
+          {points.map((p, i) => {
             const Icone = icones[i] ?? Recycle;
             return (
               <Reveal as="li" key={p.title} delay={i * 120} className="bg-[var(--v-bg)] p-8 sm:p-10">
@@ -432,37 +436,16 @@ export async function HomeSocial() {
 
 export async function HomeFaq() {
   const site = await getSiteData();
-  const questions = [
-    {
-      q: "Quelle entreprise contacter pour un débarras en Corse ?",
-      a: `Ò Débarras est une entreprise de débarras créée en 2020 et basée à Bastia (Ville-di-Pietrabugno). Elle intervient dans toute la Corse, en Haute-Corse comme en Corse-du-Sud : Bastia, Ajaccio, Porto-Vecchio, Corte, Calvi, Bonifacio et les villages. Devis gratuit au ${site.phone}.`,
-    },
-    {
-      q: "Que débarrasse Ò Débarras ?",
-      a: "Maisons, appartements, caves, greniers et garages, vide-maisons après décès ou succession, logements touchés par le syndrome de Diogène, et locaux professionnels : boutiques, bureaux, restaurants, hôtels, entrepôts.",
-    },
-    {
-      q: "Intervenez-vous à Ajaccio et dans le sud de la Corse ?",
-      a: "Oui. Ò Débarras intervient à Ajaccio, Porto-Vecchio, Propriano, Sartène, Bonifacio et dans toute la Corse-du-Sud, comme en Haute-Corse.",
-    },
-    {
-      q: "Combien coûte un débarras ?",
-      a: "Le prix dépend du volume, de l'accès et du lieu. Ò Débarras établit un devis gratuit et sans engagement, envoyé sous 24 h.",
-    },
-    {
-      q: "Quel est le délai d'intervention ?",
-      a: "L'intervention a lieu généralement sous 48 h après l'accord sur le devis, à une date choisie avec vous.",
-    },
-    {
-      q: "Que deviennent les meubles et les objets ?",
-      a: "Tout est trié : ce qui est en bon état est donné à des associations, chaque matière part dans la bonne filière de recyclage, le reste en déchetterie agréée. Les lieux sont rendus propres.",
-    },
-  ];
+  const a = site.accueil;
+  const questions = (a.faqQuestions?.length ? a.faqQuestions : FAQ_ACCUEIL).map((x) => ({
+    q: x.question,
+    a: x.reponse.replaceAll("{telephone}", site.phone),
+  }));
   return (
     <Section id="questions">
       <StructuredDataComponent data={generateFAQSchema(questions.map((x) => ({ question: x.q, answer: x.a })))} />
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
-        <SectionHeading index="09" kicker="Questions fréquentes" title="Débarras en Corse : vos questions" text="L'essentiel à savoir avant de demander votre devis." />
+        <SectionHeading index="09" kicker="Questions fréquentes" title={a.faqTitre ?? "Débarras en Corse : vos questions"} text={a.faqTexte ?? "L'essentiel à savoir avant de demander votre devis."} />
         <div className="lg:pt-4">
           <Faq items={questions} />
         </div>

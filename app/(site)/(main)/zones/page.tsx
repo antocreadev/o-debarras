@@ -2,22 +2,28 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "lucide-react";
 import { corsicaRegions, allCities } from "@/lib/corsica-data";
-import { getSiteData } from "@/lib/v/data";
+import { getAutresPages, getSiteData } from "@/lib/v/data";
 import { ZonesMap } from "@/components/v/zones-map";
 import { PageHero } from "@/components/site/page-hero";
 import { CtaBand } from "@/components/site/chrome";
 import { Button, Reveal, Section, SectionHeading } from "@/components/site/ui";
 import { HeroFacts } from "@/components/site/zones/blocks";
 
-export const metadata: Metadata = {
+const base: Metadata = {
   title: "Zones d'intervention : débarras partout en Corse | Ò Débarras",
   description:
     "Ò Débarras intervient dans toute la Corse : Bastia, Ajaccio, Porto-Vecchio, Corte, Calvi, Bonifacio et toutes les communes de Haute-Corse et de Corse-du-Sud.",
   alternates: { canonical: "/zones" },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAutresPages();
+  return { ...base, title: t.zonesSeoTitre, description: t.zonesSeoDescription, openGraph: { ...base.openGraph, title: t.zonesSeoTitre, description: t.zonesSeoDescription }, twitter: { ...base.twitter, title: t.zonesSeoTitre, description: t.zonesSeoDescription } };
+}
+
 export default async function ZonesPage() {
   const site = await getSiteData();
+  const t = await getAutresPages();
   const totalCommunes = new Set(allCities.map((c) => c.slug)).size;
   const memeNom = (a: string, b: string) => a.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase() === b.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
@@ -25,8 +31,8 @@ export default async function ZonesPage() {
     <>
       <PageHero
         kicker="Nos zones d'intervention"
-        title="Présents partout en Corse"
-        text="Du Cap Corse à Bonifacio, de la Balagne à la Côte Orientale, nous intervenons sur l'ensemble du territoire insulaire."
+        title={t.zonesTitre}
+        text={t.zonesTexte}
         image="/v/hero-paysage.jpg"
         imageAlt="Le fourgon d'Ò Débarras chargé, dans une rue de Corse"
         breadcrumbs={[{ label: "Zones d'intervention" }]}
@@ -53,8 +59,8 @@ export default async function ZonesPage() {
         <SectionHeading
           index="01"
           kicker="Carte interactive"
-          title="Choisissez votre zone"
-          text="Touchez une zone ou un point sur la carte pour voir toutes ses communes. Nous intervenons dans chacune d'elles, même dans les villages isolés."
+          title={t.zonesCarteTitre}
+          text={t.zonesCarteTexte}
         />
         <Reveal delay={150} className="mt-14">
           <ZonesMap zones={site.zones} />
@@ -134,7 +140,7 @@ export default async function ZonesPage() {
         </div>
       </Section>
 
-      <CtaBand title={"Une question sur notre zone d'intervention\u00a0?"} text="Contactez-nous pour savoir si nous intervenons dans votre commune." />
+      <CtaBand title={t.zonesCtaTitre} text={t.zonesCtaTexte} />
     </>
   );
 }

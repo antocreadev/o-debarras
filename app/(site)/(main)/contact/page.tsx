@@ -5,13 +5,13 @@ import {
   generateBreadcrumbSchema,
   generateContactPageSchema,
 } from "@/lib/seo-utils";
-import { getSiteData } from "@/lib/v/data";
+import { getAutresPages, getSiteData } from "@/lib/v/data";
 import { steps } from "@/lib/v/content";
 import { PageHero } from "@/components/site/page-hero";
 import { CtaBand } from "@/components/site/chrome";
 import { Button, CheckList, IconBadge, Reveal, Section, SectionHeading, Steps } from "@/components/site/ui";
 
-export const metadata: Metadata = {
+const base: Metadata = {
   title: "Contact Ò Débarras Corse | Devis Gratuit 07 84 71 73 01",
   description:
     "Contactez Ò Débarras pour un devis gratuit. Tél: 07 84 71 73 01 - Email: odebarras2b@gmail.com. Intervention rapide Corse. Lun-Sam 8h-19h.",
@@ -58,8 +58,14 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getAutresPages();
+  return { ...base, title: t.contactSeoTitre, description: t.contactSeoDescription, openGraph: { ...base.openGraph, title: t.contactSeoTitre, description: t.contactSeoDescription }, twitter: { ...base.twitter, title: t.contactSeoTitre, description: t.contactSeoDescription } };
+}
+
 export default async function ContactPage() {
   const site = await getSiteData();
+  const t = await getAutresPages();
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Accueil", url: "/" },
     { name: "Contact", url: "/contact" },
@@ -91,8 +97,8 @@ export default async function ContactPage() {
 
       <PageHero
         kicker="Contact"
-        title="Nous contacter"
-        text={"Besoin d'un devis gratuit ou d'informations\u00a0? Contactez-nous par téléphone, email ou sur les réseaux sociaux."}
+        title={t.contactTitre}
+        text={t.contactTexte}
         image="/v/equipe-toit.webp"
         imageAlt="L'équipe Ò Débarras en tenue de protection sur un chantier à Bastia"
         breadcrumbs={[{ label: "Contact" }]}
@@ -118,7 +124,7 @@ export default async function ContactPage() {
 
       {/* 01 — Nous joindre */}
       <Section>
-        <SectionHeading index="01" kicker="Nous joindre" title="Un appel ou un email, c'est tout" text={"Pas de formulaire\u00a0: vous parlez directement à l'équipe. Décrivez votre besoin, nous vous répondons avec un devis gratuit et sans engagement."} />
+        <SectionHeading index="01" kicker="Nous joindre" title={t.contactJoindreTitre} text={t.contactJoindreTexte} />
 
         <div className="mt-14 grid gap-4 sm:gap-5 lg:grid-cols-2">
           <Reveal>
@@ -181,7 +187,7 @@ export default async function ContactPage() {
       <Section tone="alt">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading index="02" kicker="Intervention rapide" title={"Une urgence\u00a0?"} text={"Besoin d'une intervention urgente\u00a0? Nous pouvons intervenir sous 48 h dans toute la Corse."} />
+            <SectionHeading index="02" kicker="Intervention rapide" title={t.contactUrgenceTitre} text={t.contactUrgenceTexte} />
             <Reveal delay={200}>
               <CheckList className="mt-8 text-lg" items={["Devis gratuit et sans engagement", "Intervention rapide", "Service professionnel"]} />
             </Reveal>
@@ -219,14 +225,14 @@ export default async function ContactPage() {
       {/* 03 — Et ensuite */}
       <Section>
         <div className="grid gap-14 lg:grid-cols-[1fr_2fr] lg:gap-20">
-          <SectionHeading index="03" kicker="Notre processus" title={"Et ensuite\u00a0?"} text="Un processus simple et transparent en 3 étapes." />
+          <SectionHeading index="03" kicker="Notre processus" title={t.contactEnsuiteTitre} text={t.contactEnsuiteTexte} />
           <div className="lg:pt-24">
             <Steps items={steps} />
           </div>
         </div>
       </Section>
 
-      <CtaBand title={"Parlons de votre débarras"} />
+      <CtaBand title={t.contactCtaTitre} />
     </>
   );
 }

@@ -9,6 +9,7 @@ import sharp from "sharp";
 import { Avis, Chantiers, Medias, Services, Utilisateurs, Zones } from "./cms/collections";
 import { Infos } from "./cms/globals";
 import { Accueil } from "./cms/accueil";
+import { AutresPages } from "./cms/autres-pages";
 import { Pages } from "./cms/pages";
 import { traductions } from "./cms/traductions";
 import { migrations } from "./cms/migrations";
@@ -39,7 +40,7 @@ export default buildConfig({
   // l'onglet « API » ne sert à rien aux utilisateurs : on le masque partout
   collections: [Pages, Chantiers, Avis, Services, Zones, Medias, Utilisateurs].map((c) => ({ ...c, admin: { ...c.admin, hideAPIURL: true } })),
   routes: { admin: "/admin" },
-  globals: [Accueil, Infos].map((g) => ({ ...g, admin: { ...g.admin, hideAPIURL: true } })),
+  globals: [Accueil, AutresPages, Infos].map((g) => ({ ...g, admin: { ...g.admin, hideAPIURL: true } })),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },
     prodMigrations: migrations,

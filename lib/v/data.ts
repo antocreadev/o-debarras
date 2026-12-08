@@ -9,6 +9,7 @@ import { googleReviews } from "@/data/reviews";
 import { corsicaRegions } from "@/lib/corsica-data";
 import { communes as communesStatiques } from "@/lib/v/communes";
 import * as statique from "@/lib/v/content";
+import { AUTRES_PAGES, type AutresPagesData } from "@/cms/autres-pages";
 
 export type ServiceData = { slug: string; title: string; href: string; text: string; items: string[]; avant: string; apres: string };
 export type ChantierData = { slug: string; lieu: string; titre: string; texte: string; chiffres: string[]; avant: string; apres: string; instagram?: string; facebook?: string };
@@ -26,6 +27,9 @@ export type AccueilData = {
   avisTitre: string; avisTexte: string; zonesTitre: string; zonesTexte: string;
   reseauxTitre: string; reseauxTexte: string;
   ctaTitre: string; ctaTexte: string; piedTexte: string;
+  engagementSurtitre: string; engagementCitation: string; engagementPoints: { titre: string; texte: string }[];
+  faqTitre: string; faqTexte: string; faqQuestions: { question: string; reponse: string }[];
+  seoTitre: string; seoDescription: string;
 };
 export type SiteData = {
   phone: string;
@@ -169,5 +173,19 @@ export const getSiteData = cache(async (): Promise<SiteData> => {
   } catch (e) {
     console.error("[odebarras] lecture de la base impossible, contenu statique utilisé", e);
     return repli;
+  }
+});
+
+/** Textes des pages Contact, Réalisations et Zones (admin), repli sur les textes de départ. */
+export const getAutresPages = cache(async (): Promise<AutresPagesData> => {
+  if (!process.env.DATABASE_URL) return AUTRES_PAGES;
+  try {
+    const payload = await getPayload({ config });
+    const doc = (await payload.findGlobal({ slug: "autresPages", depth: 0 })) as unknown as Partial<AutresPagesData>;
+    const rempli = Object.fromEntries(Object.entries(doc).filter(([k, v]) => k in AUTRES_PAGES && typeof v === "string" && v.trim()));
+    return { ...AUTRES_PAGES, ...rempli };
+  } catch (e) {
+    console.error("[autres pages] lecture impossible, textes de départ utilisés", e);
+    return AUTRES_PAGES;
   }
 });
