@@ -22,7 +22,7 @@ export function VideoLink({ facebook, instagram, className }: { facebook?: strin
   );
 }
 
-/** Vidéos de chantiers, chacune ouvre Facebook. Textes et vidéos réglables dans l'admin (accueil, « Réseaux sociaux »). */
+/** Vidéos de chantiers : le visiteur choisit Facebook ou Instagram (Instagram si le lien est rempli). Textes et vidéos réglables dans l'admin (accueil, « Réseaux sociaux »). */
 export async function VideosReseaux({ index, tone = "alt" }: { index: string; tone?: "base" | "alt" }) {
   const site = await getSiteData();
   const a = site.accueil;
@@ -48,29 +48,51 @@ export async function VideosReseaux({ index, tone = "alt" }: { index: string; to
       </div>
       <ul className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {site.videos.map((v, i) => (
-          <Reveal as="li" key={v.facebook} delay={(i % 4) * 80}>
-            <a
-              href={v.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${v.label} : voir la vidéo sur Facebook`}
-              className="group relative block aspect-[4/5] overflow-hidden rounded-[16px] bg-[var(--card)]"
-            >
+          <Reveal as="li" key={v.facebook || v.instagram || i} delay={(i % 4) * 80}>
+            <div className="@container group relative aspect-[4/5] overflow-hidden rounded-[16px] bg-[var(--card)]">
               <Image src={v.image} alt="" fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.06]" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/25" />
+              <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-black/25" />
+              {/* toute la vignette ouvre la vidéo sur Facebook (ou Instagram s'il n'y a qu'elle) */}
+              <a
+                href={v.facebook || v.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${v.label} : voir la vidéo sur ${v.facebook ? "Facebook" : "Instagram"}`}
+                className="absolute inset-0 rounded-[16px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--g)]"
+              />
               {v.vues ? (
-                <span className="num absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                <span className="num pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
                   <Play className="h-3 w-3 fill-current" aria-hidden /> {v.vues} vues
                 </span>
               ) : null}
-              <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 scale-90 place-items-center rounded-full bg-[var(--g)] text-[#121a14] opacity-0 shadow-xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+              <span className="pointer-events-none absolute left-1/2 top-[42%] grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 scale-90 place-items-center rounded-full bg-[var(--g)] text-[#121a14] opacity-0 shadow-xl transition-all duration-300 group-hover:scale-100 group-hover:opacity-100">
                 <Play className="ml-0.5 h-6 w-6 fill-current" aria-hidden />
               </span>
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-sm font-semibold leading-snug text-white">
-                {v.label}
-                <Facebook className="h-4 w-4 shrink-0 opacity-75 transition-opacity group-hover:opacity-100" aria-hidden />
-              </span>
-            </a>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 @2xs:p-4">
+                <p className="text-sm font-semibold leading-snug text-white">{v.label}</p>
+                <p className="sr-only">Regarder sur :</p>
+                <div className="pointer-events-auto relative mt-3 flex gap-2">
+                  {[
+                    { href: v.facebook, nom: "Facebook", Icone: Facebook },
+                    { href: v.instagram, nom: "Instagram", Icone: Instagram },
+                  ]
+                    .filter((l) => l.href)
+                    .map(({ href, nom, Icone }, _, liens) => (
+                      <a
+                        key={nom}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${v.label} : voir sur ${nom}`}
+                        className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-[var(--g)] hover:bg-[var(--g)] hover:text-[#121a14] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--g)]"
+                      >
+                        <Icone className="h-4 w-4 shrink-0" aria-hidden />
+                        <span className={liens.length > 1 ? "hidden @3xs:inline" : undefined}>{nom}</span>
+                      </a>
+                    ))}
+                </div>
+              </div>
+            </div>
           </Reveal>
         ))}
       </ul>
